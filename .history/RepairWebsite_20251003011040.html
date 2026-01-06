@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>វេបសាយយើង - កំពុងជួសជុល</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563EB;
+            --secondary: #1E40AF;
+            --accent: #06D6A0;
+            --accent-dark: #05B384;
+            --warning: #F59E0B;
+            --warning-dark: #D97706;
+            --dark: #1E293B;
+            --darker: #0F172A;
+            --light: #F8FAFC;
+            --gray: #64748B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Kantumruy', 'Battambang', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            padding: 2rem 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            background: var(--primary);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 6px 25px rgba(37, 99, 235, 0.6); }
+            100% { transform: scale(1); box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4); }
+        }
+
+        .logo-text {
+            font-size: 2.8rem;
+            font-weight: bold;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(37, 99, 235, 0.3);
+        }
+
+        .tagline {
+            text-align: center;
+            font-size: 1.3rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            padding: 3rem 0;
+            position: relative;
+        }
+
+        .hero-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-visual {
+            flex: 1;
+            position: relative;
+            height: 400px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .construction-scene {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .building {
+            position: relative;
+            width: 200px;
+            height: 250px;
+            background: linear-gradient(to bottom, #4B5563, #374151);
+            border-radius: 10px 10px 0 0;
+            margin: 0 20px;
+            overflow: hidden;
+        }
+
+        .building::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 20px;
+            background: #1F2937;
+            top: 0;
+            left: 0;
+        }
+
+        .building-windows {
+            position: absolute;
+            width: 80%;
+            height: 70%;
+            top: 30px;
+            left: 10%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .window {
+            background: var(--warning);
+            border-radius: 3px;
+            animation: windowGlow 3s infinite alternate;
+        }
+
+        @keyframes windowGlow {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.8; }
+        }
+
+        .crane {
+            position: absolute;
+            width: 200px;
+            height: 250px;
+            right: 50px;
+        }
+
+        .crane-base {
+            position: absolute;
+            width: 20px;
+            height: 30px;
+            background: #DC2626;
+            bottom: 0;
+            left: 90px;
+        }
+
+        .crane-tower {
+            position: absolute;
+            width: 10px;
+            height: 180px;
+            background: #7F1D1D;
+            bottom: 30px;
+            left: 95px;
+        }
+
+        .crane-arm {
+            position: absolute;
+            width: 120px;
+            height: 8px;
+            background: #7F1D1D;
+            top: 40px;
+            left: 95px;
+            transform-origin: left center;
+            animation: craneMove 8s infinite alternate;
+        }
+
+        @keyframes craneMove {
+            0% { transform: rotate(-30deg); }
+            100% { transform: rotate(10deg); }
+        }
+
+        .crane-cable {
+            position: absolute;
+            width: 2px;
+            height: 80px;
+            background: #EF4444;
+            top: 44px;
+            left: 180px;
+            animation: cableMove 8s infinite alternate;
+        }
+
+        @keyframes cableMove {
+            0% { height: 80px; }
+            100% { height: 120px; }
+        }
+
+        .crane-hook {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #EF4444;
+            border-radius: 50% 50% 0 50%;
+            top: 124px;
+            left: 172px;
+            transform: rotate(45deg);
+            animation: hookMove 8s infinite alternate;
+        }
+
+        @keyframes hookMove {
+            0% { top: 124px; }
+            100% { top: 164px; }
+        }
+
+        .construction-worker {
+            position: absolute;
+            width: 80px;
+            height: 120px;
+            bottom: 0;
+            left: 50px;
+            z-index: 3;
+        }
+
+        .worker-body {
+            position: absolute;
+            width: 50px;
+            height: 70px;
+            background: var(--warning);
+            border-radius: 25px 25px 5px 5px;
+            bottom: 0;
+            left: 15px;
+        }
+
+        .worker-head {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #FFDBAC;
+            border-radius: 50%;
+            bottom: 70px;
+            left: 20px;
+        }
+
+        .worker-helmet {
+            position: absolute;
+            width: 45px;
+            height: 25px;
+            background: #DC2626;
+            border-radius: 50% 50% 0 0;
+            bottom: 85px;
+            left: 17.5px;
+        }
+
+        .worker-helmet::after {
+            content: '';
+            position: absolute;
+            width: 35px;
+            height: 5px;
+            background: #F59E0B;
+            bottom: -5px;
+            left: 5px;
+        }
+
+        .construction-sign {
+            position: absolute;
+            width: 180px;
+            height: 100px;
+            background: var(--warning);
+            border: 5px solid var(--warning-dark);
+            border-radius: 10px;
+            bottom: 50px;
+            left: -50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--darker);
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-align: center;
+            transform: rotate(-5deg);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .construction-sign::before {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 50px;
+            background: var(--warning-dark);
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .tools {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .tool {
+            position: absolute;
+            font-size: 2rem;
+            animation: toolFloat 6s infinite ease-in-out;
+            opacity: 0.7;
+        }
+
+        .tool:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .tool:nth-child(2) { top: 60%; left: 80%; animation-delay: 1s; }
+        .tool:nth-child(3) { top: 80%; left: 20%; animation-delay: 2s; }
+        .tool:nth-child(4) { top: 40%; left: 70%; animation-delay: 3s; }
+
+        @keyframes toolFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .construction-container {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem auto;
+            max-width: 1000px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .construction-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+        }
+
+        .construction-icon {
+            font-size: 5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--accent);
+            animation: hammerBuild 4s infinite;
+        }
+
+        @keyframes hammerBuild {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(-30deg); }
+            50% { transform: translateY(-5px) rotate(0deg); }
+            75% { transform: translateY(-15px) rotate(30deg); }
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--light), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(37, 99, 235, 0.2);
+        }
+
+        .description {
+            font-size: 1.3rem;
+            text-align: center;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+            color: var(--gray);
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .warning-text {
+            color: var(--warning);
+            font-weight: bold;
+        }
+
+        /* Progress Section */
+        .progress-section {
+            margin: 3rem 0;
+        }
+
+        .progress-container {
+            background: rgba(30, 41, 59, 0.9);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border-left: 5px solid var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        .progress-container:hover {
+            transform: translateY(-5px);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .progress-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--light);
+        }
+
+        .progress-percent {
+            font-size: 1.3rem;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 10px;
+            width: 0;
+            transition: width 2s ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background-image: linear-gradient(
+                -45deg,
+                rgba(255, 255, 255, 0.2) 25%,
+                transparent 25%,
+                transparent 50%,
+                rgba(255, 255, 255, 0.2) 50%,
+                rgba(255, 255, 255, 0.2) 75%,
+                transparent 75%,
+                transparent
+            );
+            background-size: 50px 50px;
+            animation: move 2s linear infinite;
+        }
+
+        @keyframes move {
+            0% { background-position: 0 0; }
+            100% { background-position: 50px 50px; }
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(37, 99, 235, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+
+        .feature-desc {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .coming-soon {
+            display: inline-block;
+            background: var(--warning);
+            color: var(--darker);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* Countdown Section */
+        .countdown-section {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+        }
+
+        .countdown-title {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: var(--light);
+        }
+
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: rgba(30, 41, 59, 0.9);
+            border-radius: 15px;
+            padding: 1.5rem;
+            min-width: 120px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .countdown-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .countdown-label {
+            font-size: 1rem;
+            color: var(--gray);
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            text-align: center;
+        }
+
+        .newsletter-title {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+
+        .newsletter-desc {
+            color: var(--gray);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .form-label {
+            margin-bottom: 0.5rem;
+            color: var(--gray);
+            font-weight: bold;
+        }
+
+        .form-input {
+            padding: 1rem;
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            border-radius: 10px;
+            color: var(--light);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        .submit-btn {
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(37, 99, 235, 0.2);
+            margin-top: 3rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(30, 41, 59, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(37, 99, 235, 0.2);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Background Elements */
+        .bg-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-element {
+            position: absolute;
+            border-radius: 10px;
+            background: rgba(37, 99, 235, 0.1);
+            animation: float 20s infinite linear;
+        }
+
+        /* Warning Banner */
+        .warning-banner {
+            background: linear-gradient(135deg, var(--warning), var(--warning-dark));
+            color: var(--darker);
+            padding: 1rem;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(245, 158, 11, 0.3);
+            animation: warningPulse 2s infinite;
+        }
+
+        @keyframes warningPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-section {
+                flex-direction: column;
+            }
+            
+            .hero-visual {
+                height: 300px;
+            }
+            
+            .logo-text {
+                font-size: 2rem;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .construction-container, .countdown-section, .newsletter-section {
+                padding: 2rem;
+            }
+            
+            .countdown-item {
+                min-width: 100px;
+                padding: 1rem;
+            }
+            
+            .countdown-number {
+                font-size: 2rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .construction-scene {
+                transform: scale(0.8);
+            }
+        }
+
+        /* Animation for progress bars */
+        @keyframes progressAnimation {
+            0% { width: 0%; }
+        }
+
+        .progress-fill {
+            animation: progressAnimation 2s ease-in-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-elements">
+        <div class="bg-element" style="width: 200px; height: 200px; top: 10%; left: 5%;"></div>
+        <div class="bg-element" style="width: 150px; height: 150px; top: 60%; right: 10%;"></div>
+        <div class="bg-element" style="width: 100px; height: 100px; bottom: 20%; left: 20%;"></div>
+        <div class="bg-element" style="width: 180px; height: 180px; top: 30%; right: 20%;"></div>
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <div class="logo-text">វេបសាយយើង</div>
+            </div>
+            <p class="tagline">យើងកំពុងធ្វើការលើវេបសាយថ្មីដែលពិសេសសម្រាប់អ្នក</p>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="warning-banner">
+                ⚠️ វេបសាយកំពុងជួសជុល - សូមអភ័យទោសសម្រាប់ការរំខាន ⚠️
+            </div>
+
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1>វេបសាយយើង <span class="warning-text">កំពុងជួសជុល</span></h1>
+                    <p class="description">
+                        យើងកំពុងធ្វើការ<span class="highlight"> កែលម្អវេបសាយ</span> ដើម្បីផ្តល់នូវ 
+                        <span class="highlight">បទពិសោធន៍ដ៏ល្អបំផុត</span> សម្រាប់អ្នក។ 
+                        វេបសាយថ្មីនឹងមាន<span class="highlight"> ការរចនាទាក់ទាញ</span> និង 
+                        <span class="highlight">មុខងារថ្មីៗ</span> ជាច្រើន។
+                    </p>
+                </div>
+                <div class="hero-visual">
+                    <div class="construction-scene">
+                        <div class="tools">
+                            <div class="tool">🔨</div>
+                            <div class="tool">🛠️</div>
+                            <div class="tool">⚒️</div>
+                            <div class="tool">🏗️</div>
+                        </div>
+                        <div class="building">
+                            <div class="building-windows">
+                                <div class="window"></div>
+                                <div class="window"></div>
+                                <div class="window"></div>
+                                <div class="window"></div>
+                                <div class="window"></div>
+                                <div class="window"></div>
+                                <div class="window"></div>
+                                <div class="window"></div>
+                                <div class="window"></div>
+                                <div class="window"></div>
+                                <div class="window"></div>
+                                <div class="window"></div>
+                            </div>
+                        </div>
+                        <div class="crane">
+                            <div class="crane-base"></div>
+                            <div class="crane-tower"></div>
+                            <div class="crane-arm"></div>
+                            <div class="crane-cable"></div>
+                            <div class="crane-hook"></div>
+                        </div>
+                        <div class="construction-worker">
+                            <div class="worker-body"></div>
+                            <div class="worker-head"></div>
+                            <div class="worker-helmet"></div>
+                        </div>
+                        <div class="construction-sign">
+                            កំពុងជួសជុល<br>ត្រឡប់មកវិញឆាប់ៗ!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="construction-container">
+                <div class="construction-icon">
+                    <i class="fas fa-hard-hat"></i>
+                </div>
+
+                <div class="progress-section">
+                    <div class="progress-container">
+                        <div class="progress-header">
+                            <div class="progress-title">ការរចនាវេបសាយថ្មី</div>
+                            <div class="progress-percent">90%</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-container">
+                        <div class="progress-header">
+                            <div class="progress-title">ការអភិវឌ្ឍមុខងារថ្មី</div>
+                            <div class="progress-percent">75%</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-container">
+                        <div class="progress-header">
+                            <div class="progress-title">ការធ្វើតេស្តប្រព័ន្ធ</div>
+                            <div class="progress-percent">50%</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 50%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3 class="feature-title">ការរចនាថ្មី</h3>
+                    <p class="feature-desc">វេបសាយថ្មីនឹងមានការរចនាទាក់ទាញ និងងាយស្រួលប្រើប្រាស់បំផុត</p>
+                    <span class="coming-soon">🚧 មកដល់ឆាប់ៗ</span>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="feature-title">ល្បឿនខ្ពស់</h3>
+                    <p class="feature-desc">ប្រើបច្ចេកវិទ្យាទំនើបៗដើម្បីបង្កើនល្បឿនវេបសាយ</p>
+                    <span class="coming-soon">🚧 មកដល់ឆាប់ៗ</span>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="feature-title">សម្របសម្រួលទាំងអស់</h3>
+                    <p class="feature-desc">វេបសាយថ្មីនឹងសម្របសម្រួលល្អជាមួយឧបករណ៍គ្រប់ប្រភេទ</p>
+                    <span class="coming-soon">🚧 មកដល់ឆាប់ៗ</span>
+                </div>
+            </div>
+
+            <div class="countdown-section">
+                <h2 class="countdown-title">រាប់ថយក្រោយទៅកាន់ការបើកដំណើរការ</h2>
+                <div class="countdown-container">
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="days">14</div>
+                        <div class="countdown-label">ថ្ងៃ</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="hours">08</div>
+                        <div class="countdown-label">ម៉ោង</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="minutes">35</div>
+                        <div class="countdown-label">នាទី</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="seconds">12</div>
+                        <div class="countdown-label">វិនាទី</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="newsletter-section">
+                <h2 class="newsletter-title">ចុះឈ្មោះទទួលព័ត៌មាន</h2>
+                <p class="newsletter-desc">ចុះឈ្មោះឥឡូវនេះដើម្បីទទួលបានព័ត៌មានថ្មីៗ និងការជូនដំណឹងពេលវេបសាយរបស់យើងត្រូវបានបើកដំណើរការ។</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <div class="form-group">
+                        <label class="form-label" for="name">ឈ្មោះពេញ</label>
+                        <input type="text" id="name" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="email">អ៊ីមែល</label>
+                        <input type="email" id="email" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="interest">អ្វីដែលអ្នកចាប់អារម្មណ៍</label>
+                        <select id="interest" class="form-input" required>
+                            <option value="">-- ជ្រើសរើស --</option>
+                            <option value="update">ព័ត៌មានអំពីការធ្វើបច្ចុប្បន្នភាព</option>
+                            <option value="features">មុខងារថ្មីៗ</option>
+                            <option value="launch">ការបើកដំណើរការ</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="submit-btn">ចុះឈ្មោះ</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="copyright">© 2023 វេបសាយយើង. រក្សាសិទ្ធិគ្រប់យ៉ាង។ វេបសាយកំពុងជួសជុល</p>
+        </div>
+    </footer>
+
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            const targetDate = new Date();
+            targetDate.setDate(targetDate.getDate() + 14); // Set to 14 days from now
+            
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); // Initial call
+        
+        // Newsletter Form Submission
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const interest = document.getElementById('interest').value;
+            
+            // In a real application, you would send this data to a server
+            alert(`សូមអរគុណ ${name}! យើងបានទទួលព័ត៌មានរបស់អ្នកហើយនឹងផ្ញើព័ត៌មានអំពី ${interest} ទៅអ្នកឆាប់ៗនេះ។`);
+            
+            // Reset form
+            document.getElementById('newsletterForm').reset();
+        });
+        
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate feature cards on scroll
+            const featureCards = document.querySelectorAll('.feature-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            featureCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

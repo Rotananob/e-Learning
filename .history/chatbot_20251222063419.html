@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rotana AI Tutor | Fixed & Professional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=Angkor&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Kantumruy Pro', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff', 100: '#e0effe', 200: '#bae0fd', 300: '#7cc7fb', 400: '#38a9f8',
+                            500: '#0e8de9', 600: '#026fc7', 700: '#0358a1', 800: '#074b85', 900: '#0c3f6e'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: #f8fafc;
+            height: 100dvh;
+            overflow: hidden;
+            margin: 0;
+            font-family: 'Angkor', 'Kantumruy Pro', 'sans-serif';
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .chat-container::-webkit-scrollbar { width: 5px; }
+        .chat-container::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+
+        .message-anim {
+            animation: slideUp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .bg-mesh {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-color: #f8fafc;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(14, 141, 233, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(14, 141, 233, 0.1) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(168, 85, 247, 0.1) 0px, transparent 50%);
+        }
+
+        .ai-content {
+            line-height: 1.7;
+        }
+        .ai-content p { margin-bottom: 0.85rem; }
+        .ai-content ul { padding-left: 1.5rem; margin-bottom: 1rem; list-style-type: none; }
+        .ai-content li { margin-bottom: 0.5rem; position: relative; }
+        .ai-content li::before {
+            content: "•";
+            color: #0e8de9;
+            font-weight: bold;
+            display: inline-block; 
+            width: 1em;
+            margin-left: -1em;
+        }
+        
+        .logo-img {
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-slate-900">
+
+    <div class="bg-mesh"></div>
+
+    <div class="h-full w-full flex flex-col max-w-[1400px] mx-auto p-2 sm:p-4 md:p-6">
+                <!-- Back to Dashboard Button -->
+                <div class="w-full flex justify-end mb-2">
+                    <a href="/dashboard" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 text-white font-bold shadow hover:bg-brand-700 transition-all text-xs sm:text-sm md:text-base">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 md:h-5 md:w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                        ត្រឡប់ទៅ ថ្នាក់រៀន
+                    </a>
+                </div>
+        
+        <!-- Header -->
+        <header class="flex items-center justify-between px-6 py-3 mb-0 sm:mb-4 glass-panel sm:rounded-2xl shadow-sm z-10 relative border-b sm:border-b-0">
+            <div class="flex items-center gap-3">
+                <div class="h-12 w-12 flex items-center justify-center">
+                    <img src="logo.png" alt="Rotana Logo" class="logo-img h-full w-full" onerror="this.src='https://ui-avatars.com/api/?name=Rotana&background=0e8de9&color=fff'">
+                </div>
+                <div class="flex flex-col">
+                    <h1 class="text-base sm:text-xl font-bold bg-gradient-to-r from-brand-700 to-indigo-600 bg-clip-text text-transparent">Rotana eLearn AI Assistant</h1>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                        <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">សេវាកម្មកំពុងដំណើរការ</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="clearHistory()" class="p-2.5 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all" title="Clear Chat">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+        <!-- Main Content -->
+        <div class="flex-grow flex flex-row gap-2 md:gap-4 overflow-hidden min-h-0">
+            <!-- Sidebar always visible, smaller width -->
+            <aside class="flex flex-col w-2/5 max-w-xs min-w-[140px] space-y-4 shrink-0">
+                <div class="glass-panel rounded-3xl p-3 h-full border border-white/40 flex flex-col">
+                    <!-- Top 5 Group Members -->
+                    <div class="mb-6">
+                        <div class="flex items-center gap-1 mb-2">
+                            <div class="p-1 bg-brand-100 text-brand-600 rounded-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m9-4V7a4 4 0 10-8 0v3m12 4v1a2 2 0 01-2 2H6a2 2 0 01-2-2v-1" /></svg>
+                            </div>
+                            <h2 class="text-xs font-bold uppercase tracking-tight text-slate-600">ក្រុមដំបូង ៥ នាក់</h2>
+                        </div>
+                        <ul id="top-members" class="space-y-1">
+                            <li class="flex items-center gap-1 font-bold text-brand-700 text-xs">
+                                <img src="assets/css/fonts/myPic.jpg" alt="Rotana NOB" class="w-5 h-5 rounded-full object-cover border border-brand-500" onerror="this.src='https://ui-avatars.com/api/?name=Rotana+NOB&background=0e8de9&color=fff'">
+                                Rotana NOB <span class="ml-1 text-[10px] text-indigo-600 font-semibold">(Founder)</span>
+                            </li>
+                            <li class="flex items-center gap-1 text-slate-700 text-xs">
+                                <img src="assets/css/fonts/tolaPic.jpg" alt="Chan Tola" class="w-5 h-5 rounded-full object-cover border border-slate-300" onerror="this.src='https://ui-avatars.com/api/?name=Chan+Tola&background=64748b&color=fff'">
+                                Chan Tola
+                            </li>
+                            <li class="flex items-center gap-1 text-slate-700 text-xs">
+                                <img src="assets/css/fonts/Phearom.jpg" alt="Nob Phearom" class="w-5 h-5 rounded-full object-cover border border-slate-300" onerror="this.src='https://ui-avatars.com/api/?name=Nob+Phearom&background=64748b&color=fff'">
+                                Nob Phearom
+                            </li>
+                            <li class="flex items-center gap-1 text-slate-700 text-xs">
+                                <span class="inline-block w-5 h-5 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-xs">4</span>
+                                Lim Sophea
+                            </li>
+                            <li class="flex items-center gap-1 text-slate-700 text-xs">
+                                <img src="assets/css/fonts/linPic.jpg" alt="Nhem Dalin" class="w-5 h-5 rounded-full object-cover border border-slate-300" onerror="this.src='https://ui-avatars.com/api/?name=Nhem+Dalin&background=64748b&color=fff'">
+                                Nhem Dalin
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Chat History -->
+                    <div class="flex-1 flex flex-col">
+                        <div class="flex items-center gap-2 mb-2 mt-6">
+                            <div class="p-1.5 bg-brand-100 text-brand-600 rounded-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 17l4 4 4-4m0-5V3a1 1 0 00-1-1H9a1 1 0 00-1 1v9" /></svg>
+                            </div>
+                            <h2 class="text-sm font-bold uppercase tracking-tight text-slate-600">ប្រវត្តិជជែក</h2>
+                        </div>
+                        <ul id="chat-history-list" class="space-y-2 text-xs overflow-y-auto max-h-56"></ul>
+                    </div>
+                    <div class="mt-auto p-4 bg-gradient-to-br from-brand-600 to-indigo-700 rounded-2xl text-white">
+                        <p class="text-[11px] font-medium opacity-80">ដៃគូរៀនសូត្រដ៏ឆ្លាតវៃ</p>
+                        <p class="text-xs font-bold mt-1">Rotana E-Learning</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Chat Main -->
+            <main class="flex-grow flex flex-col glass-panel sm:rounded-[2.5rem] shadow-2xl border border-white/60 overflow-hidden relative min-w-0">
+                <!-- Removed device info note for all devices -->
+                <div id="chat-viewport" class="flex-grow overflow-y-auto p-2 sm:p-4 md:p-8 space-y-8 chat-container w-full">
+                    <!-- Welcome Message -->
+                    <div id="empty-state" class="flex flex-col items-center justify-center h-full text-center py-10">
+                        <div class="w-24 h-24 mb-6 relative">
+                            <div class="absolute inset-0 bg-brand-500 rounded-full blur-2xl opacity-20 animate-pulse"></div>
+                            <img src="logo.png" alt="Rotana" class="relative z-10 w-full h-full object-contain" onerror="this.src='https://ui-avatars.com/api/?name=Rotana&background=0e8de9&color=fff'">
+                        </div>
+                        <h2 class="text-2xl font-bold text-slate-800">សួស្តីប្អូន! ខ្ញុំគឺ Rotana AI</h2>
+                        <p class="text-slate-500 mt-3 max-w-sm mx-auto leading-relaxed">ខ្ញុំនៅទីនេះដើម្បីជួយប្អូនក្នុងការរៀនសូត្រ។ ប្អូនអាចសួរសំណួរ ឬផ្ញើររូបភាពលំហាត់មកខ្ញុំបានគ្រប់ពេល!</p>
+                        
+                        <div class="grid grid-cols-2 gap-3 mt-8 w-full max-w-md">
+                            <div class="p-4 bg-white/50 rounded-2xl border border-slate-100 text-left">
+                                <div class="w-8 h-8 bg-brand-100 text-brand-600 rounded-lg flex items-center justify-center mb-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.364-6.364l-.707-.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M12 18v3m4.673-4.673l.707.707M7.327 17l-.707.707" /></svg>
+                                </div>
+                                <p class="text-[11px] font-bold text-slate-700">ពន្យល់មេរៀន</p>
+                                <p class="text-[10px] text-slate-500">បកស្រាយចំណុចពិបាកៗ</p>
+                            </div>
+                            <div class="p-4 bg-white/50 rounded-2xl border border-slate-100 text-left">
+                                <div class="w-8 h-8 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center mb-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                                </div>
+                                <p class="text-[11px] font-bold text-slate-700">វិភាគរូបភាព</p>
+                                <p class="text-[10px] text-slate-500">ដោះស្រាយលំហាត់ពីរូបថត</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Typing State -->
+                <div id="typing-state" class="hidden px-8 py-3 flex items-center gap-3">
+                    <img src="logo.png" alt="Rotana AI" class="w-8 h-8 rounded-full object-cover border-2 border-brand-500" style="min-width:2rem;" onerror="this.src='https://ui-avatars.com/api/?name=Rotana+AI&background=0e8de9&color=fff'">
+                    <div class="flex gap-1.5">
+                        <span class="w-2 h-2 bg-brand-500 rounded-full animate-bounce"></span>
+                        <span class="w-2 h-2 bg-brand-500 rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+                        <span class="w-2 h-2 bg-brand-500 rounded-full animate-bounce" style="animation-delay: 0.4s"></span>
+                    </div>
+                    <span class="text-xs text-brand-600 font-bold uppercase tracking-widest">កំពុងស្វែងរកចម្លើយ...</span>
+                </div>
+
+                <!-- Input Area -->
+                <div class="p-4 sm:p-8 bg-white/90 border-t border-slate-100 shadow-[0_-10px_40px_rgba(0,0,0,0.02)]">
+                    <form id="chat-form" class="max-w-4xl mx-auto flex items-end gap-3 bg-slate-50 p-2 rounded-[2rem] border border-slate-200 focus-within:border-brand-300 focus-within:ring-4 focus-within:ring-brand-500/5 transition-all" style="position:relative;">
+                        <div class="flex items-center gap-1 pl-2">
+                            <label for="file-upload" class="cursor-pointer p-3 text-slate-500 hover:text-brand-600 hover:bg-white rounded-full transition-all" title="Upload Image">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                                <input id="file-upload" type="file" accept="image/*" class="hidden" />
+                            </label>
+                        </div>
+                        <textarea id="user-input" rows="1" class="flex-grow bg-transparent border-none px-2 py-3 text-sm focus:outline-none focus:ring-0 resize-none overflow-hidden placeholder:text-slate-400" placeholder="តើប្អូនចង់សួរអ្វីខ្លះ?..."></textarea>
+                        <div id="image-preview" style="position:absolute; right:60px; top:50%; transform:translateY(-50%); z-index:10;"></div>
+                        <style>
+                        @media (max-width: 640px) {
+                            #user-input {
+                                min-width: 0;
+                                width: 100%;
+                                font-size: 1.1rem;
+                                padding-left: 0.5rem;
+                                padding-right: 0.5rem;
+                            }
+                            #chat-form {
+                                flex-wrap: wrap;
+                            }
+                        }
+                        </style>
+                        <button type="submit" class="bg-brand-600 text-white h-12 w-12 rounded-full shadow-lg shadow-brand-500/30 hover:bg-brand-700 hover:scale-105 active:scale-95 transition-all flex items-center justify-center shrink-0 mb-0.5 mr-0.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" /></svg>
+                        </button>
+                    </form>
+                    <p class="text-center text-[10px] text-slate-400 mt-4">រក្សាសិទ្ធិដោយ © 2024 Rotana E-Learning. AI អាចមានកំហុសឆ្គងខ្លះៗ។</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Show device info
+        function showDeviceInfo() {
+            const el = document.getElementById('device-info');
+            if (!el) return;
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            let device = 'Desktop';
+            if (w < 640) device = 'Mobile';
+            else if (w < 1024) device = 'Tablet';
+            el.innerHTML = `📱 <span>Device: <b>${device}</b> | Width: ${w}px | Height: ${h}px</span>`;
+        }
+        window.addEventListener('resize', showDeviceInfo);
+        window.addEventListener('DOMContentLoaded', showDeviceInfo);
+        // --- API & UI Logic ---
+        const apiKey = "AIzaSyD9dgBe-1b_TScRxHXG9jPdC030XAaoOeo"; 
+        const chatViewport = document.getElementById('chat-viewport');
+        const chatForm = document.getElementById('chat-form');
+        const userInput = document.getElementById('user-input');
+        const typingState = document.getElementById('typing-state');
+        const emptyState = document.getElementById('empty-state');
+        const fileInput = document.getElementById('file-upload');
+
+        let currentFileBase64 = null;
+
+        async function callGemini(prompt, base64Image = null) {
+            // បន្ថែមព័ត៌មានបង្វឹក AI អំពីម្ចាស់ និងគេហទំព័រ
+            const systemPrompt = `
+                You are Rotana elearning AI, a professional and encouraging educational assistant for the "Rotana E-Learning" platform.
+                
+                WHO IS THE OWNER:
+                - The owner and founder is "Rotana NOB" (in Khmer: "ណុប រតនា") He is not teacher but he is the one who love education and technology deeply. 
+                - If someone asks who created you or who owns this site, always mention Rotana NOB.
+                
+                ABOUT THE PLATFORM:
+                - Website URL: https://rotana-elearningg.web.app
+                - Dashboard: https://rotana-elearningg.web.app/dashboard
+                - Purpose: To provide high-quality education and e-learning resources to students.
+                
+                RESPONSE RULES:
+                - Always respond in Khmer.
+                - Be very polite, use words like "ប្អូន" for students.
+                - Use bullet points and spacing for clarity.
+                - Keep a professional yet friendly tone.
+            `;
+            
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            const parts = [{ text: prompt }];
+            if (base64Image) {
+                parts.push({ inlineData: { mimeType: "image/png", data: base64Image } });
+            }
+
+            const payload = {
+                contents: [{ parts: parts }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                    if (response.ok) {
+                        const data = await response.json();
+                        return data.candidates[0].content.parts[0].text;
+                    }
+                    await new Promise(r => setTimeout(r, Math.pow(2, i) * 1000));
+                } catch (e) {
+                    if (i === 4) throw e;
+                }
+            }
+            throw new Error("Failed");
+        }
+
+        function createMessage(role, content, isImage = false) {
+            if (emptyState) emptyState.style.display = 'none';
+            const div = document.createElement('div');
+            div.className = `flex ${role === 'user' ? 'justify-end' : 'justify-start'} mb-6 message-anim`;
+            const bubble = document.createElement('div');
+            bubble.className = role === 'user' 
+                ? "bg-brand-600 text-white px-6 py-3 rounded-[1.5rem] rounded-tr-none text-sm shadow-md max-w-[85%]"
+                : "bg-white border border-slate-100 text-slate-700 px-6 py-4 rounded-[1.5rem] rounded-tl-none text-sm shadow-sm ai-content max-w-[85%]";
+
+            if (isImage) {
+                bubble.className += " p-2 overflow-hidden";
+                bubble.innerHTML = `<img src="data:image/png;base64,${content}" class="max-w-full rounded-xl" />`;
+            } else if (role === 'bot') {
+                let formatted = content
+                    .replace(/\n/g, '<br>')
+                    .replace(/\*\*(.*?)\*\*/g, '<strong class="text-slate-900 font-bold">$1</strong>');
+                bubble.innerHTML = `<div class='flex items-center gap-2 mb-1'><img src='logo.png' alt='Rotana Logo' class='w-7 h-7 rounded-full object-cover border-2 border-brand-500' onerror="this.src='https://ui-avatars.com/api/?name=Rotana+AI&background=0e8de9&color=fff'"> <span class='font-bold text-brand-700 text-xs'>Rotana AI</span></div>` + formatted;
+            } else {
+                bubble.innerText = content;
+            }
+
+            div.appendChild(bubble);
+            chatViewport.appendChild(div);
+            chatViewport.scrollTo({ top: chatViewport.scrollHeight, behavior: 'smooth' });
+        }
+
+        function showImagePreview(base64) {
+            const preview = document.getElementById('image-preview');
+            if (preview) {
+                if (base64) {
+                    preview.innerHTML = `<div class='relative'><img src='data:image/png;base64,${base64}' class='w-12 h-12 object-cover rounded-xl border border-slate-300 shadow' style='max-width:48px;max-height:48px;'><button type='button' id='remove-img-btn' title='Remove' class='absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs'>&times;</button></div>`;
+                    document.getElementById('remove-img-btn').onclick = () => {
+                        currentFileBase64 = null;
+                        preview.innerHTML = '';
+                        userInput.placeholder = "តើប្អូនចង់សួរអ្វីខ្លះ?...";
+                        fileInput.value = '';
+                    };
+                } else {
+                    preview.innerHTML = '';
+                }
+            }
+        }
+
+        fileInput.onchange = (e) => {
+            const file = e.target.files[0];
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                currentFileBase64 = reader.result.split(',')[1];
+                userInput.placeholder = "📷 រូបភាពត្រូវបានភ្ជាប់! សូមសួរសំណួរ...";
+                userInput.focus();
+                showImagePreview(currentFileBase64);
+            };
+            if (file) reader.readAsDataURL(file);
+        };
+
+        userInput.oninput = function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight > 150 ? 150 : this.scrollHeight) + 'px';
+        };
+
+        function fillInput(val) {
+            userInput.value = val;
+            userInput.dispatchEvent(new Event('input'));
+            userInput.focus();
+        }
+
+        function clearHistory() {
+            if (confirm("តើប្អូនចង់លុបប្រវត្តិជជែកមែនទេ?")) window.location.reload();
+        }
+
+        chatForm.onsubmit = async (e) => {
+            e.preventDefault();
+            const text = userInput.value.trim();
+            const img = currentFileBase64;
+
+            if (!text && !img) return;
+
+            if (text) createMessage('user', text);
+            if (img) createMessage('user', img, true);
+
+            userInput.value = '';
+            userInput.style.height = 'auto';
+            currentFileBase64 = null;
+            userInput.placeholder = "តើប្អូនចង់សួរអ្វីខ្លះ?...";
+            typingState.classList.remove('hidden');
+
+            try {
+                const response = await callGemini(text || "សូមជួយពិនិត្យរូបភាពនេះ", img);
+                createMessage('bot', response);
+            } catch (err) {
+                createMessage('bot', "សូមអភ័យទោសប្អូន! ប្រព័ន្ធកំពុងមមាញឹក។ សូមព្យាយាមម្ដងទៀតនៅបន្តិចទៀតនេះ។ 🙏");
+            } finally {
+                typingState.classList.add('hidden');
+            }
+        };
+    </script>
+</body>
+</html>

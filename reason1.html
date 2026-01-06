@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <link rel="canonical" href="https://rotana-elearningg.web.app/" />
+    <meta name="description" content="Rotana IT E-learning Hub វេទិកា​ផ្ដល់​វគ្គ​សិក្សាអាយធី(IT)​ឥត​គិតថ្លៃ​នៅ​កម្ពុជា។ រៀន​សរសេរ​កូដ បង្កើតហ្គេមក្នុងវេបសាយ បង្កើតហ្គេមក្នុងទូរស័ព្ទ ">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ការពន្យល់ពីការដកចេញនៃមុខងារ Register</title>
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #6b8cbc;
+            --accent: #ff7e5f;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --border-radius: 12px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Khmer OS Battambang', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        h2 i {
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        .reason-card {
+            background: var(--light);
+            border-left: 4px solid var(--accent);
+            padding: 15px;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            margin: 15px 0;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .contact-card {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            border: 1px solid #eaeaea;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .contact-card p {
+            color: #666;
+            margin-bottom: 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            background: var(--light);
+            width: 100%;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(255, 126, 95, 0.2) 0%, rgba(255, 126, 95, 0) 100%);
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+            
+            header {
+                padding: 20px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .contact-methods {
+                flex-direction: column;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ការពន្យល់ពីការដកចេញនៃមុខងារ Register</h1>
+            <p>សូមអភ័យទោស ការចុះឈ្មោះគណនីថ្មីត្រូវបានបិទជាបណ្តោះអាសន្ន</p>
+        </header>
+
+        <div class="content">
+            <div class="section">
+                <h2><i class="fas fa-info-circle"></i> ហេតុអ្វីបានជាយើងដកមុខងារ Register ចេញ?</h2>
+                <p>យើងដកមុខងារ Register ចេញពីប្រព័ន្ធរបស់យើងដោយសារតែមានអ្នកប្រើប្រាស់មួយចំនួនមិនឲ្យតម្លៃការសិក្សា ដោយគ្រាន់តែបង្កើតគណនីចោល រួចមិនបានចូលរៀនតាមការគ្រោងទុក។</p>
+                
+                <div class="reason-card">
+                    <p>យើងចង់ធានាថាអ្នកប្រើប្រាស់ទាំងអស់ដែលមានគណនីនៅក្នុងប្រព័ន្ធរបស់យើង គឺជាអ្នកដែលមានចំណាប់អារម្មណ៍ពិតប្រាកដក្នុងការសិក្សា និងមានការខិតខំប្រឹងប្រែង។</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-users"></i> តើធ្វើដូចម្តេចដើម្បីទទួលបានគណនី?</h2>
+                <p>ប្រសិនបើអ្នកពិតជាចង់ចូលរួមក្នុងកម្មវិធីសិក្សារបស់យើង សូមទាក់ទងមកយើងខ្ញុំផ្ទាល់តាមរយៈ៖</p>
+                
+                <div class="contact-methods">
+                    <div class="contact-card">
+                        <i class="fas fa-envelope"></i>
+                        <h3>អ៊ីមែល</h3>
+                        <p>admin@studykhmer.com</p>
+                        <a href="mailto:admin@studykhmer.com" class="btn">ផ្ញើអ៊ីមែល</a>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <i class="fas fa-phone"></i>
+                        <h3>ទូរស័ព្ទ</h3>
+                        <p>+855 12 345 678</p>
+                        <a href="tel:+85512345678" class="btn">ទូរស័ព្ទទៅ</a>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <i class="fab fa-telegram"></i>
+                        <h3>Telegram</h3>
+                        <p>@studykhmer</p>
+                        <a href="https://t.me/studykhmer" class="btn">ចាប់ផ្តើមជាមួយ</a>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 20px;">យើងនឹងពិនិត្យសំណើរបស់អ្នក ហើយបើសិនជាអ្នកមានចំណាប់អារម្មណ៍ពិតប្រាកដ យើងនឹងបើកគណនីសម្រាប់អ្នកដោយផ្ទាល់។</p>
+            </div>
+
+            <div class="section">
+                <h2><i class="fas fa-question-circle"></i> ហេតុអ្វីបានជាយើងធ្វើដូច្នេះ?</h2>
+                <p>យើងធ្វើដូច្នេះដើម្បី៖</p>
+                <ul style="margin-left: 20px; margin-bottom: 15px;">
+                    <li style="margin-bottom: 8px;">ធានាបាននូវ<span class="highlight">គុណភាពការសិក្សា</span>សម្រាប់សិស្សានុសិស្សទាំងអស់</li>
+                    <li style="margin-bottom: 8px;">រក្សាចំនួនអ្នកប្រើប្រាស់ឲ្យមាន<span class="highlight">កំណត់</span> ដើម្បីផ្តល់ការគាំទ្របានល្អ</li>
+                    <li style="margin-bottom: 8px;">ធានាថាអ្នកប្រើប្រាស់គ្រប់រូបមាន<span class="highlight">ការខិតខំប្រឹងប្រែង</span>ក្នុងការសិក្សា</li>
+                </ul>
+                <p>យើងជឿជាក់ថា ការកំណត់ចំនួនអ្នកប្រើប្រាស់នឹងជួយដល់គុណភាពការសិក្សារបស់សិស្សានុសិស្សទាំងអស់។</p>
+            </div>
+
+            <div class="section" style="text-align: center;">
+                <h2><i class="fas fa-handshake"></i> សូមអរគុណសម្រាប់ការយល់ដឹង</h2>
+                <p>យើងសូមអរគុណចំពោះការយល់ដឹងរបស់អ្នក និងសង្ឃឹមថាអ្នកនឹងចូលរួមក្នុងកម្មវិធីសិក្សារបស់យើងនៅពេលខាងមុខ។</p>
+                <a href="login" class="btn btn-outline" style="margin-top: 20px;">ត្រឡប់ទៅទំព័រ Login</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2023 StudyKhmer. រក្សាសិទ្ធិគ្រប់យ៉ាង។ រាល់ការផ្លាស់ប្តូរត្រូវបានការពារដោយច្បាប់។</p>
+    </footer>
+
+    <script>
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add animation to cards when they come into view
+            const cards = document.querySelectorAll('.contact-card, .reason-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+            
+            // Add click effect to buttons
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

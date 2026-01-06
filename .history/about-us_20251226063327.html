@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <link rel="stylesheet" href="assets/css/welcome.css">
+        <link rel="icon" href="assets/css/fonts/images/logo.png" type="image/x-icon">
+
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f9f9f9; margin: 0; padding: 0; }
+        .container { max-width: 800px; margin: 40px auto; background: #fff; padding: 32px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+        h1 { color: #2d3e50; }
+        h2 { color: #3a4a5d; margin-top: 32px; }
+        p { color: #444; line-height: 1.7; }
+    </style>
+</head>
+<style>
+    .version-badge-v1 {
+        position: fixed;
+        bottom: 18px;
+        right: 18px;
+        z-index: 9999;
+        font-size: 1.15rem;
+        color: #fff;
+        background: linear-gradient(90deg, #2563eb 60%, #06d6a0 100%);
+        padding: 10px 28px;
+        border-radius: 18px;
+        box-shadow: 0 4px 18px #0002;
+        font-weight: bold;
+        letter-spacing: 1px;
+        border: 2px solid #fff3;
+        transition: background 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        pointer-events: none;
+    }
+    .version-badge-v1 i {
+        font-size: 1.3em;
+        color: #ffd700;
+        filter: drop-shadow(0 2px 6px #0002);
+    }
+    @media (max-width: 600px) {
+        .version-badge-v1 {
+            font-size: 0.98rem;
+            padding: 7px 14px;
+            right: 8px;
+            bottom: 8px;
+            border-radius: 12px;
+        }
+        .version-badge-v1 i { font-size: 1em; }
+    }
+</style>
+<div class="version-badge-v1"><i class="fa fa-rocket"></i> Version 1.0</div>
+<body>
+    <div class="about-hero">
+        <img src="assets/css/fonts/images/logo.png" alt="RotanaNOB Logo" class="about-logo">
+        <h1>Welcome to <span style="color:#2563eb">RotanaNOB</span> (IT Course)</h1>
+        <p class="about-lead">Empowering Cambodia's next generation of IT professionals with free, high-quality, and practical technology education.</p>
+    </div>
+    <div class="container">
+        <h2 class="section-title">Our Mission</h2>
+        <p>To empower learners with practical IT knowledge and skills through accessible and engaging courses.</p>
+
+        <h2 class="section-title">What We Offer</h2>
+        <ul class="about-list">
+            <li><i class="fa fa-graduation-cap"></i> Comprehensive IT courses</li>
+            <li><i class="fa fa-chalkboard-teacher"></i> Expert instructors</li>
+            <li><i class="fa fa-users"></i> Supportive learning community</li>
+            <li><i class="fa fa-book"></i> Up-to-date resources and materials</li>
+        </ul>
+
+        <h2 class="section-title">Meet the Developer & Team</h2>
+        <div class="team-section">
+            <div class="team-member">
+                <img src="assets/css/fonts/images/logo.png" alt="Developer" class="team-avatar">
+                <div class="team-name">Rotana Nob</div>
+                <div class="team-role">Founder & Lead Developer</div>
+            </div>
+            <div class="team-member">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Team Member" class="team-avatar">
+                <div class="team-name">Sokha Kim</div>
+                <div class="team-role">Frontend Engineer</div>
+            </div>
+            <div class="team-member">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Team Member" class="team-avatar">
+                <div class="team-name">Dara Chan</div>
+                <div class="team-role">Content Specialist</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Our Future</h2>
+        <div class="future-section">
+            <div class="future-card">
+                <i class="fa fa-rocket"></i>
+                <div class="future-title">Expanding Courses</div>
+                <div class="future-desc">We aim to offer more advanced and diverse IT courses for all levels.</div>
+            </div>
+            <div class="future-card">
+                <i class="fa fa-globe-asia"></i>
+                <div class="future-title">Community Growth</div>
+                <div class="future-desc">Building a strong, supportive tech community in Cambodia and beyond.</div>
+            </div>
+            <div class="future-card">
+                <i class="fa fa-lightbulb"></i>
+                <div class="future-title">Innovation</div>
+                <div class="future-desc">Continuously improving our platform with new features and technologies.</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Contact</h2>
+        <p>For more information or support, please reach out to us via our <a href="contact.html" style="color:#2563eb;text-decoration:underline;">contact page</a>.</p>
+    </div>
+</head>
+<style>
+.about-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(120deg,#2563eb 60%,#38bdf8 100%);
+    color: #fff;
+    padding: 48px 12px 32px 12px;
+    border-radius: 0 0 32px 32px;
+    box-shadow: 0 4px 24px #2563eb22;
+    margin-bottom: 32px;
+}
+.about-logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    box-shadow: 0 2px 12px #2563eb44;
+    margin-bottom: 18px;
+    background: #fff;
+    object-fit: cover;
+}
+.about-lead {
+    font-size: 1.18em;
+    margin-top: 8px;
+    color: #e0e7ef;
+    max-width: 500px;
+    text-align: center;
+}
+.section-title {
+    color: #2563eb;
+    margin-top: 36px;
+    margin-bottom: 12px;
+    font-size: 1.35em;
+    letter-spacing: 1px;
+}
+.about-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px 0;
+}
+.about-list li {
+    margin-bottom: 10px;
+    font-size: 1.08em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.about-list i {
+    color: #06d6a0;
+    font-size: 1.2em;
+}
+.team-section {
+    display: flex;
+    gap: 28px;
+    justify-content: center;
+    margin: 18px 0 32px 0;
+    flex-wrap: wrap;
+}
+.team-member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #f3f6fa;
+    border-radius: 18px;
+    box-shadow: 0 2px 8px #2563eb11;
+    padding: 18px 22px 14px 22px;
+    min-width: 140px;
+    max-width: 180px;
+    margin-bottom: 12px;
+}
+.team-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px #2563eb22;
+    background: #fff;
+}
+.team-name {
+    font-weight: bold;
+    color: #2563eb;
+    font-size: 1.08em;
+    margin-bottom: 2px;
+    text-align: center;
+}
+.team-role {
+    color: #06d6a0;
+    font-size: 0.98em;
+    text-align: center;
+}
+.future-section {
+    display: flex;
+    gap: 22px;
+    justify-content: center;
+    margin: 18px 0 32px 0;
+    flex-wrap: wrap;
+}
+.future-card {
+    background: #fffbe6;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px #facc1533;
+    padding: 18px 22px 14px 22px;
+    min-width: 140px;
+    max-width: 180px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.future-card i {
+    color: #facc15;
+    font-size: 2em;
+    margin-bottom: 8px;
+}
+.future-title {
+    font-weight: bold;
+    color: #2563eb;
+    font-size: 1.08em;
+    margin-bottom: 2px;
+    text-align: center;
+}
+.future-desc {
+    color: #444;
+    font-size: 0.98em;
+    text-align: center;
+}
+@media (max-width: 600px) {
+    .about-hero { padding: 32px 4vw 18px 4vw; border-radius: 0 0 18px 18px; }
+    .about-logo { width: 60px; height: 60px; }
+    .container { padding: 16px 4vw; }
+    .team-section, .future-section { gap: 10px; }
+    .team-member, .future-card { min-width: 110px; max-width: 98vw; padding: 12px 8px; }
+}
+</style>
+</body>
+</html>

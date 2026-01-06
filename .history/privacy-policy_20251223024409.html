@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>គោលការណ៍ឯកជនភាព | Rotana E-Learning</title>
+    <link rel="icon" href="assets/css/fonts/images/logo.png" type="image/png">
+    <link rel="stylesheet" href="assets/css/privacy-policy.css">
+    <link href="https://fonts.googleapis.com/css2?family=Angkor&family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="cookie.js"></script>
+</head>
+<body>
+    <div class="header-rotana">
+        <img src="assets/css/fonts/images/logo.png" alt="Rotana E-Learning Logo">
+        <h1>Rotana E-Learning</h1>
+    </div>
+    <div class="container">
+        <h1>គោលការណ៍ឯកជនភាព</h1>
+        <p>Rotana E-Learning គឺជាវេទិកាអប់រំ IT ដ៏ទំនើបមួយសម្រាប់យុវជនកម្ពុជា។ វេបសាយនេះផ្តល់ជូនវគ្គសិក្សាអាយធី (IT) ដោយឥតគិតថ្លៃ ជាភាសាខ្មែរ ដើម្បីជួយឲ្យអ្នកអាចរៀនសរសេរកូដ បង្កើតកម្មវិធី និងបង្កើតអាជីពថ្មីក្នុងសតវត្សទី ២១។</p>
+        <p>យើងខ្ញុំយកចិត្តទុកដាក់ខ្ពស់ចំពោះឯកជនភាព និងសុវត្ថិភាពទិន្នន័យរបស់អ្នកប្រើប្រាស់។ គោលការណ៍នេះបង្ហាញពីរបៀបយើងប្រមូល ប្រើប្រាស់ និងការពារទិន្នន័យរបស់អ្នក។</p>
+        <h2>អ្វីដែលយើងប្រមូល</h2>
+        <ul>
+            <li>ព័ត៌មានផ្ទាល់ខ្លួន (ឈ្មោះ អ៊ីមែល លេខទូរស័ព្ទ...)</li>
+            <li>ទិន្នន័យប្រើប្រាស់ និង Cookies</li>
+        </ul>
+        <h2>ការប្រើប្រាស់ព័ត៌មាន</h2>
+        <ul>
+            <li>ដើម្បីផ្តល់សេវាកម្ម និងធានាប្រសិទ្ធភាព</li>
+            <li>ដើម្បីជូនដំណឹងអំពីការផ្លាស់ប្តូរសេវាកម្ម</li>
+            <li>ដើម្បីបង្កើនបទពិសោធន៍អ្នកប្រើប្រាស់</li>
+        </ul>
+        <h2>សុវត្ថិភាពទិន្នន័យ</h2>
+        <p>យើងអនុវត្តវិធានការសុវត្ថិភាពដើម្បីការពារទិន្នន័យផ្ទាល់ខ្លួនរបស់អ្នក។</p>
+        <h2>អំពី Rotana E-Learning</h2>
+        <p>Rotana E-Learning គឺជាវេទិកាអប់រំសម្រាប់យុវជនកម្ពុជា ដែលផ្តោតលើការផ្តល់ចំណេះដឹង IT ដោយឥតគិតថ្លៃ។ អ្នកអាចសិក្សា Web Development, App Development, AI, Cybersecurity, Video Editing, និងជំនាញផ្សេងៗទៀត។</p>
+        <h2>ទំនាក់ទំនង</h2>
+        <p>មានសំណួរឬបញ្ហាអំពីគោលការណ៍ឯកជនភាព? សូមទំនាក់ទំនងតាម <a href="Q&A.html" style="color:#3b82f6;text-decoration:underline;">ទំព័រជំនួយ</a> របស់យើង។</p>
+    </div>
+    <div class="version-badge-v1"><i class="fa fa-certificate"></i> Version 1.0</div>
+    <div id="cookie-alert" style="display:none; position:fixed; bottom:24px; left:0; right:0; margin:auto; max-width:420px; background:#222; color:#fff; padding:20px 24px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.15); z-index:9999; text-align:center;">
+        វេបសាយនេះប្រើ Cookies ដើម្បីធានាបទពិសោធន៍ល្អបំផុត <button id="accept-cookie" style="margin-left:16px; padding:6px 18px; background:#4caf50; color:#fff; border:none; border-radius:4px; cursor:pointer;">យល់ព្រម</button>
+    </div>
+    <script>
+        if (!getCookie('cookie_accepted')) {
+            document.getElementById('cookie-alert').style.display = 'block';
+        }
+        document.getElementById('accept-cookie').onclick = function() {
+            setCookie('cookie_accepted', 'yes', 365);
+            document.getElementById('cookie-alert').style.display = 'none';
+        };
+    </script>
+</body>
+</html>

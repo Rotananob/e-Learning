@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team</title>
+    <link rel="stylesheet" href="assets/css/welcome.css">
+    <link rel="icon" href="assets/css/fonts/images/logo.png" type="image/x-icon">
+</head>
+<body>
+    <div class="about-hero">
+        <img src="assets/css/fonts/images/logo.png" alt="RotanaNOB Logo" class="about-logo">
+        <h1>Meet the <span style="color:#2563eb">RotanaNOB</span> Team</h1>
+        <p class="about-lead">A passionate group of developers, educators, and creators dedicated to IT education in Cambodia.</p>
+    </div>
+    <div class="container">
+        <h2 class="section-title">Developer & Team</h2>
+        <div class="team-section">
+            <div class="team-member">
+                <img src="assets/css/fonts/images/logo.png" alt="Developer" class="team-avatar">
+                <div class="team-name">Rotana Nob</div>
+                <div class="team-role">Founder & Lead Developer</div>
+            </div>
+            <div class="team-member">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Team Member" class="team-avatar">
+                <div class="team-name">Sokha Kim</div>
+                <div class="team-role">Frontend Engineer</div>
+            </div>
+            <div class="team-member">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Team Member" class="team-avatar">
+                <div class="team-name">Dara Chan</div>
+                <div class="team-role">Content Specialist</div>
+            </div>
+        </div>
+        <h2 class="section-title">Contact</h2>
+        <p>For more information or support, please reach out to us via our <a href="contact.html" style="color:#2563eb;text-decoration:underline;">contact page</a>.</p>
+    </div>
+    <style>
+    /* ...existing about-hero, team-section, etc. styles from about-us.html... */
+    .about-hero { display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(120deg,#2563eb 60%,#38bdf8 100%); color: #fff; padding: 48px 12px 32px 12px; border-radius: 0 0 32px 32px; box-shadow: 0 4px 24px #2563eb22; margin-bottom: 32px; }
+    .about-logo { width: 80px; height: 80px; border-radius: 50%; box-shadow: 0 2px 12px #2563eb44; margin-bottom: 18px; background: #fff; object-fit: cover; }
+    .about-lead { font-size: 1.18em; margin-top: 8px; color: #e0e7ef; max-width: 500px; text-align: center; }
+    .section-title { color: #2563eb; margin-top: 36px; margin-bottom: 12px; font-size: 1.35em; letter-spacing: 1px; }
+    .team-section { display: flex; gap: 28px; justify-content: center; margin: 18px 0 32px 0; flex-wrap: wrap; }
+    .team-member { display: flex; flex-direction: column; align-items: center; background: #f3f6fa; border-radius: 18px; box-shadow: 0 2px 8px #2563eb11; padding: 18px 22px 14px 22px; min-width: 140px; max-width: 180px; margin-bottom: 12px; }
+    .team-avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; margin-bottom: 10px; box-shadow: 0 2px 8px #2563eb22; background: #fff; }
+    .team-name { font-weight: bold; color: #2563eb; font-size: 1.08em; margin-bottom: 2px; text-align: center; }
+    .team-role { color: #06d6a0; font-size: 0.98em; text-align: center; }
+    @media (max-width: 600px) { .about-hero { padding: 32px 4vw 18px 4vw; border-radius: 0 0 18px 18px; } .about-logo { width: 60px; height: 60px; } .container { padding: 16px 4vw; } .team-section { gap: 10px; } .team-member { min-width: 110px; max-width: 98vw; padding: 12px 8px; } }
+    </style>
+</body>
+</html>

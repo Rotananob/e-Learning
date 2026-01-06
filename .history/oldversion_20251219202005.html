@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+      <link rel="canonical" href="https://rotana-elearningg.web.app/index1.html" />
+    <meta name="description" content="Rotana E-learning  វេទិកា​ផ្ដល់​វគ្គ​សិក្សាអាយធី(IT)​ឥត​គិតថ្លៃ​នៅ​កម្ពុជា។ រៀន​សរសេរ​កូដ បង្កើតហ្គេមក្នុងវេបសាយ បង្កើតហ្គេមក្នុងទូរស័ព្ទ ">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Rotana E-Learning - រៀនគ្មានដែនកំណត់ </title>
+  <link rel="icon" href="assets/css/fonts/images/logo.png" type="image/png">
+
+
+  <!-- Google Fonts Khmer: Angkor + Noto Sans Khmer -->
+  <link href="https://fonts.googleapis.com/css2?family=Angkor&family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Angkor','Noto Sans Khmer',sans-serif;}
+    body{background:#0f172a;color:#e2e8f0;line-height:1.6;overflow-x:hidden;}
+
+    body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;
+      background:linear-gradient(270deg,#2563eb,#9333ea,#06b6d4,#f59e0b);
+      background-size:800% 800%;animation:gradientShift 15s ease infinite;z-index:-1;}
+    @keyframes gradientShift{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+
+    /* kleng header */
+    header{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;
+      align-items:center;padding:14px 6%;background:rgba(15,23,42,0.7);
+      backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.1);z-index:1000;}
+    header .logo{display:flex;align-items:center;gap:8px;}
+    header .logo img{height:42px;border-radius:6px;}
+    header h1{font-size:20px;font-weight:700;background:linear-gradient(90deg,#06b6d4,#3b82f6,#9333ea);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 0 8px rgba(56,189,248,0.8);}
+    nav{display:flex;align-items:center;}
+    nav a{text-decoration:none;margin-left:10px;padding:8px 16px;border-radius:8px;font-weight:600;transition:0.3s;font-size:15px;}
+    .btn{background:linear-gradient(135deg,#06b6d4,#3b82f6);color:white;box-shadow:0 0 12px rgba(59,130,246,0.6);}
+    .btn:hover{transform:scale(1.05);}
+    .btn-outline{border:2px solid #38bdf8;color:#38bdf8;}
+    .btn-outline:hover{background:#38bdf8;color:#0f172a;}
+
+    /* kleng Hamburger */
+    .hamburger{display:none;flex-direction:column;cursor:pointer;gap:4px;}
+    .hamburger span{width:25px;height:3px;background:#38bdf8;border-radius:2px;transition:0.3s;}
+
+    /* Mobile */
+    .mobile-nav{position:fixed;top:0;right:-100%;width:70%;height:100%;
+      background:rgba(15,23,42,0.95);backdrop-filter:blur(12px);display:flex;
+      flex-direction:column;padding:60px 20px;transition:0.4s ease;z-index:2000;}
+    .mobile-nav.active{right:0;}
+    .mobile-nav a{margin:10px 0;padding:12px;font-size:18px;color:#38bdf8;
+      border-bottom:1px solid rgba(255,255,255,0.1);text-decoration:none;}
+    .mobile-nav a:hover{background:#38bdf8;color:#0f172a;border-radius:6px;}
+
+    /* IG FB Tele Links */
+    .social-links{margin-top:30px;display:flex;gap:12px;}
+    .social-links a{color:#38bdf8;font-size:20px;text-decoration:none;transition:0.3s;}
+    .social-links a:hover{color:#facc15;transform:scale(1.2);}
+
+    /* kleng Hero */
+    .hero{padding:150px 6% 100px;text-align:center;color:#fff;}
+    .hero h2{font-size:38px;font-weight:700;margin-bottom:15px;
+      background:linear-gradient(90deg,#facc15,#f472b6,#38bdf8);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      animation:glowPulse 3s infinite alternate;
+      font-family:'Angkor','Noto Sans Khmer',sans-serif;}
+    @keyframes glowPulse{from{text-shadow:0 0 5px #9333ea;}to{text-shadow:0 0 25px #38bdf8;}}
+    .hero p{font-size:18px;margin-bottom:25px;color:#f1f5f9;}
+    .btn-group{margin-top:20px;}
+
+    /* kleng Features */
+    .features{padding:70px 6%;text-align:center;}
+    .features h2{font-size:28px;margin-bottom:30px;background:linear-gradient(90deg,#06b6d4,#9333ea);
+     -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+     font-family:'Angkor','Noto Sans Khmer',sans-serif;}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+    .card{background:rgba(255,255,255,0.08);padding:22px;border-radius:12px;
+      border:1px solid rgba(255,255,255,0.2);transition:0.3s;opacity:0;transform:translateY(30px);}
+    .card.show{opacity:1;transform:translateY(0);transition:0.5s;}
+    .card:hover{transform:translateY(-6px);box-shadow:0 0 15px rgba(56,189,248,0.5);}
+    .card h3{margin-bottom:8px;font-size:17px;color:#facc15;}
+    .card p{font-size:14px;color:#e2e8f0;}
+
+    .footer{background:rgba(15,23,42,0.95);color:#94a3b8;text-align:center;
+      padding:30px 6%;margin-top:40px;border-top:1px solid rgba(255,255,255,0.1);font-size:14px;}
+
+    /* tver oy Responsive */
+    @media(max-width:768px){nav{display:none;}.hamburger{display:flex;}.hero h2{font-size:26px;}.hero p{font-size:15px;}}
+    @media(max-width:480px){.grid{grid-template-columns:1fr;}.hero{padding:120px 5% 80px;}.hero h2{font-size:22px;}.hero p{font-size:14px;}}
+  
+  </style>
+</head>
+<style>
+  .version-badge-v1 {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 9999;
+    font-size: 1.15rem;
+    color: #fff;
+    background: linear-gradient(90deg, #2563eb 60%, #06d6a0 100%);
+    padding: 10px 28px;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px #0002;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border: 2px solid #fff3;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    pointer-events: none;
+  }
+  .version-badge-v1 i {
+    font-size: 1.3em;
+    color: #ffd700;
+    filter: drop-shadow(0 2px 6px #0002);
+  }
+  @media (max-width: 600px) {
+    .version-badge-v1 {
+      font-size: 0.98rem;
+      padding: 7px 14px;
+      right: 8px;
+      bottom: 8px;
+      border-radius: 12px;
+    }
+    .version-badge-v1 i { font-size: 1em; }
+  }
+</style>
+<div class="version-badge-v1"><i class="fa fa-rocket"></i> Version 1.0</div>
+<body>
+
+  <!-- kbal khang ler  -->
+  <header>
+    <div class="logo">
+      <img src="assets/css/fonts/images/logo.png" alt="Logo">
+      <h1>Rotana<br> E-Learning</h1>
+    </div>
+   <nav>
+  <a href="/login" class="btn">ចូលរៀន</a>
+
+  <a href="/register" class="btn-outline">ចុះឈ្មោះ</a> 
+</nav>
+    <div class="hamburger" id="hamburger"><h3><b>⬇️</b></h3>
+      <span></span><h3></h3><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- Mobile -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="/login">ចូលរៀន</a>
+    <a href="/register">ចុះឈ្មោះ</a>
+    <a href="#features">ជំនាញ</a>
+    <a href="#footer">របៀបចុះឈ្មោះ និង ប្រើប្រាស់:</a>
+    <!-- ig fb tele Links -->
+    <div class="social-links">
+      <a href="https://web.facebook.com/TheRotanaNob" target="_blank" title="Facebook"><i class="fab fa-facebook"></i> Facebook</a>
+      <a href="https://t.me/rotananobSETEC" target="_blank" title="Telegram"><i class="fab fa-telegram"></i> Telegram</a>
+      <a href="https://www.instagram.com/nob_rotana" target="_blank" title="Instagram"><i class="fab fa-instagram"></i> Instagram</a>
+    </div>
+  </div>
+
+   
+  <section class="hero">
+    <h2>យើងជា​ Gen Z ត្រូវតែខ្លាំងខាងបច្ចេកវិទ្យា </h2>
+    <p>គេហទំព័រនេះមានបង្រៀនជាច្រើនដូចជា Web Development, App Development, WordPress, AI, Cybersecurity, Video Editing, Graphic Design, Network Programming និងផ្សេងៗទៀតទាក់ទងនឹងIT ។</p>
+    <div class="btn-group">
+      <a href="/register" class="btn">ចាប់ផ្តើមឥឡូវនេះ</a>
+      <a href="/login" class="btn-outline">ចូលទៅរៀន</a>
+    </div>
+  </section>
+
+  <!-- kleng Features -->
+  <section class="features" id="features">
+    <h2> <i class="fa fa-graduation-cap"></i> ជំនាញដែលអ្នកអាចជ្រើសរើសរៀនបាន <i class="fa fa-star"></i></h2>
+    <div class="grid">
+      <div class="card"><h3><i class="fa fa-laptop-code"></i> Web Development</h3><p>HTML, CSS, JavaScript និង Frameworks</p></div>
+      <div class="card"><h3><i class="fa fa-mobile-alt"></i> App Development</h3><p>React Native និង Flutter</p></div>
+      <div class="card"><h3><i class="fa fa-wordpress"></i> WordPress</h3><p>CMS WordPress</p></div>
+      <div class="card"><h3><i class="fa fa-robot"></i> Artificial Intelligence</h3><p>Machine Learning និង Generative AI</p></div>
+      <div class="card"><h3><i class="fa fa-shield-alt"></i> Cybersecurity</h3><p>ការពារទិន្នន័យ និងប្រព័ន្ធ</p></div>
+      <div class="card"><h3><i class="fa fa-video"></i> Video Editing</h3><p>Premiere Pro & DaVinci Resolve & Capcut និង Inshot</p></div>
+      <div class="card"><h3><i class="fa fa-paint-brush"></i> Graphic Design</h3><p>Canva, Adobe Photoshop, Illustrator និង Figma</p></div>
+      <div class="card"><h3><i class="fa fa-network-wired"></i> Network Programming</h3><p>Network Tools និង Coding</p></div>
+    </div>
+  </section>
+
+  <footer class="footer" id="footer">
+      <a href="Q&A.html"><h3>របៀប ចុះឈ្មោះ និង ប្រើប្រាស់ Website នេះឲងាយស្រួលក្នុងការរៀន</h3> </a>
+      
+
+    <p>© 2024 Rotana E-learning | Last update: 14/09/2024<br> រចនាដោយ : Rotana NOB</p>
+          <a href="https://x-flow-group-and-collective.web.app/" style="color: #38bdf8;">អំពីក្រុមពួកយើង​ X-Flow Group & Collective</a>
+
+  </footer>
+  <script>
+    const cards=document.querySelectorAll('.card');
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){entry.target.classList.add('show');}
+      });
+    },{threshold:0.2});
+    cards.forEach(card=>observer.observe(card));
+
+    // ah nis Hamburger Menu
+    const hamburger=document.getElementById('hamburger');
+    const mobileNav=document.getElementById('mobileNav');
+    hamburger.addEventListener('click',()=>{mobileNav.classList.toggle('active');});
+
+    // bit Menu vinh pel jcoh links
+    document.querySelectorAll('.mobile-nav a').forEach(link=>{
+      link.addEventListener('click',()=>{mobileNav.classList.remove('active');});
+    });
+  </script>
+  <!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/69244d0ecd70fb195fa0649a/1jaqsq0r0';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+
+<script>
+  // Rotana Freelancer Code: បន្ថែម Noise ទៅ URL
+  window.addEventListener('load', function() {
+    // ១. បង្កើតកូដចៃដន្យវែងៗ (Random String)
+    const randomId = Math.random().toString(36).substring(2) + 
+                     Math.random().toString(36).substring(2);
+    
+    // ២. ពិនិត្យមើលថា តើមានកន្ទុយនៅ? បើអត់មាន ទើបដាក់ថែម
+    if (!window.location.search) {
+        // បង្កើត URL ថ្មី: yoursite.com/?sid=k2j4h5k3j4h5...
+        const newUrl = window.location.pathname + '?sid=' + randomId + '&ref=rotana_elearning';
+        
+        // ៣. ប្តូរ URL នៅលើ Browser ដោយមិន Refresh Page
+        window.history.replaceState(null, '', newUrl);
+    }
+  });
+</script>
+
+<!--End of Tawk.to Script-->
+
+<!-- Gemini AI Assistant UI & Logic -->
+<style>
+  .gemini-assistant-container {
+    position: fixed;
+    bottom: 80px;
+    right: 30px;
+    width: 350px;
+    max-width: 95vw;
+    background: rgba(15,23,42,0.98);
+    border-radius: 18px;
+    box-shadow: 0 8px 32px #0005;
+    z-index: 99999;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Noto Sans Khmer', 'Angkor', sans-serif;
+  }
+  .gemini-header {
+    background: linear-gradient(90deg,#2563eb,#9333ea,#06b6d4);
+    color: #fff;
+    padding: 14px 18px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .gemini-chat-box {
+    background: #1e293b;
+    height: 320px;
+    overflow-y: auto;
+    padding: 16px 12px;
+    font-size: 1rem;
+    color: #e2e8f0;
+    border-bottom: 1px solid #334155;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .gemini-msg.user { align-self: flex-end; background: #2563eb; color: #fff; border-radius: 12px 12px 2px 12px; padding: 8px 14px; max-width: 80%; }
+  .gemini-msg.ai { align-self: flex-start; background: #334155; color: #facc15; border-radius: 12px 12px 12px 2px; padding: 8px 14px; max-width: 80%; }
+  .gemini-input-row { display: flex; gap: 6px; padding: 10px 12px; background: #0f172a; }
+  .gemini-input-row input, .gemini-input-row button { font-size: 1rem; border-radius: 8px; border: none; outline: none; }
+  .gemini-input-row input { flex: 1; padding: 8px 10px; background: #1e293b; color: #fff; border: 1px solid #334155; }
+  .gemini-input-row button { background: linear-gradient(90deg,#2563eb,#06b6d4); color: #fff; padding: 8px 18px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+  .gemini-input-row button:hover { background: linear-gradient(90deg,#9333ea,#2563eb); }
+  .gemini-api-row { display: flex; gap: 6px; padding: 10px 12px; background: #0f172a; border-bottom: 1px solid #334155; }
+  .gemini-api-row input { flex: 1; padding: 7px 10px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 0.98rem; }
+  .gemini-api-row button { background: #38bdf8; color: #0f172a; border-radius: 8px; border: none; padding: 7px 14px; font-weight: bold; cursor: pointer; }
+  @media (max-width: 600px) { .gemini-assistant-container { right: 2vw; bottom: 70px; width: 98vw; } }
+</style>
+<div class="gemini-assistant-container" id="geminiAssistant">
+  <div class="gemini-header"><i class="fa fa-robot"></i> Gemini AI Assistant</div>
+  <div class="gemini-api-row">
+    <input type="password" id="geminiApiKey" placeholder="Paste Gemini API Key..." autocomplete="off" />
+    <button onclick="saveGeminiKey()">Save</button>
+  </div>
+  <div class="gemini-chat-box" id="geminiChatBox">
+    <div class="gemini-msg ai">👋 សួស្តី! Paste Gemini API Key រួចសួរបានតាមចិត្ត។</div>
+  </div>
+  <div class="gemini-input-row">
+    <input type="text" id="geminiUserInput" placeholder="សួរអ្វីមួយ..." autocomplete="off" disabled />
+    <button onclick="sendGeminiMsg()" id="geminiSendBtn" disabled>Send</button>
+  </div>
+</div>
+<script>
+// Set default Gemini API Key if not present
+let geminiApiKey = localStorage.getItem('geminiApiKey') || '';
+const apiInput = document.getElementById('geminiApiKey');
+const userInput = document.getElementById('geminiUserInput');
+const sendBtn = document.getElementById('geminiSendBtn');
+const chatBox = document.getElementById('geminiChatBox');
+
+const DEFAULT_GEMINI_KEY = 'AIzaSyCiH0F712lgYpZDL__IePbaD45n5DBqcYg';
+if (!geminiApiKey) {
+  geminiApiKey = DEFAULT_GEMINI_KEY;
+  localStorage.setItem('geminiApiKey', geminiApiKey);
+}
+apiInput.value = geminiApiKey;
+userInput.disabled = false;
+sendBtn.disabled = false;
+
+function saveGeminiKey() {
+  geminiApiKey = apiInput.value.trim();
+  if (geminiApiKey) {
+    localStorage.setItem('geminiApiKey', geminiApiKey);
+    userInput.disabled = false;
+    sendBtn.disabled = false;
+    userInput.focus();
+  } else {
+    userInput.disabled = true;
+    sendBtn.disabled = true;
+  }
+}
+
+userInput.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') sendGeminiMsg();
+});
+
+async function sendGeminiMsg() {
+  const msg = userInput.value.trim();
+  if (!msg) return;
+  appendMsg('user', msg);
+  userInput.value = '';
+  sendBtn.disabled = true;
+  userInput.disabled = true;
+  appendMsg('ai', '<i class="fa fa-spinner fa-spin"></i> កំពុងឆ្លើយ...');
+  try {
+    const res = await fetch('http://localhost:3000/ask-gemini', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: msg })
+    });
+    const data = await res.json();
+    removeLastAiLoading();
+    if (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) {
+      const aiText = data.candidates[0].content.parts.map(p => p.text).join(' ');
+      appendMsg('ai', aiText);
+    } else if (data.error) {
+      appendMsg('ai', '<span style="color:#f87171">[កំហុស] ' + (data.error.message || 'API error') + '</span>');
+    } else {
+      appendMsg('ai', '<span style="color:#f87171">[មិនទាន់មានចម្លើយ]</span>');
+    }
+  } catch (e) {
+    removeLastAiLoading();
+    appendMsg('ai', '<span style="color:#f87171">[បរាជ័យ] ' + e.message + '</span>');
+  }
+  sendBtn.disabled = false;
+  userInput.disabled = false;
+  userInput.focus();
+}
+
+function appendMsg(role, text) {
+  const div = document.createElement('div');
+  div.className = 'gemini-msg ' + role;
+  div.innerHTML = text;
+  chatBox.appendChild(div);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+function removeLastAiLoading() {
+  const msgs = chatBox.querySelectorAll('.gemini-msg.ai');
+  if (msgs.length) {
+    const last = msgs[msgs.length-1];
+    if (last.innerHTML.includes('fa-spinner')) last.remove();
+  }
+}
+</script>
+
+innerHTML = <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />;
+            } else {
+                toggleIcon.innerHTML = <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />;
+            }
+        };
+
+        chatToggle.addEventListener('click', toggleWidget);
+        closeChat.addEventListener('click', toggleWidget);
+
+        // Append Messages to UI
+        function appendMsg(role, text) {
+            const div = document.createElement('div');
+            div.className = flex ${role === 'user' ? 'justify-end' : 'justify-start'};
+            
+            const bubble = document.createElement('div');
+            bubble.className = `message-bubble p-3.5 rounded-2xl shadow-sm ${
+                role === 'user' 
+                ? 'bg-blue-600 text-white rounded-tr-none' 
+                : 'bg-white border border-slate-200 text-slate-700 rounded-tl-none'
+            }`;
+            bubble.innerText = text;
+
+            div.appendChild(bubble);
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // Call Gemini API with Retry Logic
+        async function fetchAI(prompt) {
+            const systemPrompt = "You are a specialized education assistant for Rotana E-Learning. Your name is 'Rotana AI'. Help students with their studies, explain complex topics simply, and encourage them. Use Khmer as your main language. If a student greets you, be polite and offer academic help.";
+            
+            const body = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            let tries = 5;
+            let wait = 1000;
+
+            while (tries > 0) {
+                try {
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(body)
+                    });
+
+                    if (response.status === 429) throw new Error("Busy");
+                    if (!response.ok) throw new Error("Failed");
+
+                    const result = await response.json();
+                    return result.candidates?.[0]?.content?.parts?.[0]?.text;
+                } catch (err) {
+                    tries--;
+                    if (tries === 0) return "សុំទោសប្អូន ប្រព័ន្ធកំពុងមានបញ្ហាបន្តិចបន្តួច។ សូមព្យាយាមសួរម្តងទៀតនៅពេលបន្តិចទៀតនេះ។";
+                    await new Promise(r => setTimeout(r, wait));
+                    wait *= 2;
+                }
+            }
+        }
+
+        // Form Submit
+        chatForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const msg = userInput.value.trim();
+            if (!msg) return;
+
+            appendMsg('user', msg);
+            userInput.value = '';
+
+            typingIndicator.classList.remove('hidden');
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            const aiResponse = await fetchAI(msg);
+            
+            typingIndicator.classList.add('hidden');
+            appendMsg('bot', aiResponse);
+        });
+    </script>
+
+</body>
+</html>

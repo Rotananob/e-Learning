@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>គោលការណ៍ឯកជនភាព | Rotana E-Learning</title>
+    <link rel="icon" href="assets/css/fonts/images/logo.png" type="image/png">
+    <link rel="stylesheet" href="assets/css/privacy-policy.css">
+    <style>
+        body { font-family: 'Angkor', 'Noto Sans Khmer', 'Poppins', Arial, sans-serif; }
+        .header-rotana h1 {
+            font-family: 'Angkor', cursive;
+            font-size: 2.3rem;
+            color: #facc15;
+            letter-spacing: 1.5px;
+            text-shadow: 0 2px 12px #2563eb44;
+            margin-bottom: 0;
+        }
+        .container {
+            background: linear-gradient(120deg, #f0fdfa 60%, #e0e7ff 100%);
+            border: 2.5px solid #38bdf8;
+            box-shadow: 0 4px 32px #06b6d422;
+        }
+        h1, h2 {
+            font-family: 'Angkor', 'Noto Sans Khmer', cursive;
+            color: #9333ea;
+            margin-top: 0;
+        }
+        h2 {
+            color: #2563eb;
+            font-size: 1.3rem;
+            margin-top: 32px;
+            margin-bottom: 10px;
+        }
+        .container ul li {
+            font-family: 'Noto Sans Khmer', 'Angkor', sans-serif;
+            color: #0f172a;
+            font-size: 1.08rem;
+            margin-bottom: 7px;
+        }
+        .container p {
+            font-family: 'Noto Sans Khmer', 'Angkor', sans-serif;
+            color: #334155;
+            font-size: 1.09rem;
+            margin-bottom: 12px;
+        }
+        .container a {
+            font-family: 'Angkor', 'Noto Sans Khmer', cursive;
+            color: #38bdf8;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+        .header-rotana {
+            background: linear-gradient(90deg, #06b6d4 60%, #9333ea 100%);
+            border-bottom: 3px solid #facc15;
+            box-shadow: 0 2px 16px #9333ea22;
+            padding-bottom: 18px;
+        }
+        .header-rotana img {
+            border: 3px solid #facc15;
+            background: #fff;
+            padding: 2px;
+        }
+        .version-badge-v1 {
+            font-family: 'Angkor', cursive;
+            background: linear-gradient(90deg, #9333ea 60%, #facc15 100%);
+            color: #fff;
+            border: 2px solid #38bdf8;
+            box-shadow: 0 2px 12px #9333ea44;
+        }
+        #cookie-alert {
+            font-family: 'Angkor', 'Noto Sans Khmer', cursive;
+            background: #2563eb;
+            color: #fff;
+            border: 2px solid #facc15;
+            box-shadow: 0 2px 12px #2563eb44;
+        }
+        #accept-cookie {
+            font-family: 'Angkor', 'Noto Sans Khmer', cursive;
+            background: #facc15;
+            color: #0f172a;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            padding: 7px 22px;
+            font-size: 1rem;
+            margin-left: 16px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px #9333ea22;
+            transition: background 0.2s;
+        }
+        #accept-cookie:hover {
+            background: #38bdf8;
+            color: #fff;
+        }
+        @media (max-width: 600px) {
+            .header-rotana h1 { font-size: 1.1rem; }
+            .container { padding: 12px 2vw 12px 2vw; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Angkor&family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="cookie.js"></script>
+</head>
+<body>
+    <div class="header-rotana">
+        <img src="assets/css/fonts/images/logo.png" alt="Rotana E-Learning Logo">
+        <h1>Rotana E-Learning</h1>
+    </div>
+    <div style="padding:12px 18px;">
+        <a href="javascript:history.back()" style="color:#2563eb;text-decoration:underline;font-weight:700;">← ត្រឡប់</a>
+    </div>
+    <div class="container">
+        <h1>គោលការណ៍ឯកជនភាព</h1>
+        <p>Rotana E-Learning គឺជាវេទិកាអប់រំ IT ដ៏ទំនើបមួយសម្រាប់យុវជនកម្ពុជា។ វេបសាយនេះផ្តល់ជូនវគ្គសិក្សាអាយធី (IT) ដោយឥតគិតថ្លៃ ជាភាសាខ្មែរ ដើម្បីជួយឲ្យអ្នកអាចរៀនសរសេរកូដ បង្កើតកម្មវិធី និងបង្កើតអាជីពថ្មីក្នុងសតវត្សទី ២១។</p>
+        <p>យើងខ្ញុំយកចិត្តទុកដាក់ខ្ពស់ចំពោះឯកជនភាព និងសុវត្ថិភាពទិន្នន័យរបស់អ្នកប្រើប្រាស់។ គោលការណ៍នេះបង្ហាញពីរបៀបយើងប្រមូល ប្រើប្រាស់ និងការពារទិន្នន័យរបស់អ្នក។</p>
+        <h2>អ្វីដែលយើងប្រមូល</h2>
+        <ul>
+            <li>ព័ត៌មានផ្ទាល់ខ្លួន (ឈ្មោះ អ៊ីមែល លេខទូរស័ព្ទ...)</li>
+            <li>ទិន្នន័យប្រើប្រាស់ និង Cookies</li>
+        </ul>
+        <h2>ការប្រើប្រាស់ព័ត៌មាន</h2>
+        <ul>
+            <li>ដើម្បីផ្តល់សេវាកម្ម និងធានាប្រសិទ្ធភាព</li>
+            <li>ដើម្បីជូនដំណឹងអំពីការផ្លាស់ប្តូរសេវាកម្ម</li>
+            <li>ដើម្បីបង្កើនបទពិសោធន៍អ្នកប្រើប្រាស់</li>
+        </ul>
+        <h2>សុវត្ថិភាពទិន្នន័យ</h2>
+        <p>យើងអនុវត្តវិធានការសុវត្ថិភាពដើម្បីការពារទិន្នន័យផ្ទាល់ខ្លួនរបស់អ្នក។</p>
+        <h2>អំពី Rotana E-Learning</h2>
+        <p>Rotana E-Learning គឺជាវេទិកាអប់រំសម្រាប់យុវជនកម្ពុជា ដែលផ្តោតលើការផ្តល់ចំណេះដឹង IT ដោយឥតគិតថ្លៃ។ អ្នកអាចសិក្សា Web Development, App Development, AI, Cybersecurity, Video Editing, និងជំនាញផ្សេងៗទៀត។</p>
+        <h2>ទំនាក់ទំនង</h2>
+        <p>មានសំណួរឬបញ្ហាអំពីគោលការណ៍ឯកជនភាព? សូមទំនាក់ទំនងតាម <a href="Q&A.html" style="color:#3b82f6;text-decoration:underline;">ទំព័រជំនួយ</a> របស់យើង។</p>
+    </div>
+    <div class="version-badge-v1"><i class="fa fa-certificate"></i> Version 1.0</div>
+    <div id="cookie-alert" style="display:none; position:fixed; bottom:24px; left:0; right:0; margin:auto; max-width:420px; background:#222; color:#fff; padding:20px 24px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.15); z-index:9999; text-align:center;">
+        វេបសាយនេះប្រើ Cookies ដើម្បីធានាបទពិសោធន៍ល្អបំផុត <button id="accept-cookie" style="margin-left:16px; padding:6px 18px; background:#4caf50; color:#fff; border:none; border-radius:4px; cursor:pointer;">យល់ព្រម</button>
+    </div>
+    <script>
+        if (!getCookie('cookie_accepted')) {
+            document.getElementById('cookie-alert').style.display = 'block';
+        }
+        document.getElementById('accept-cookie').onclick = function() {
+            setCookie('cookie_accepted', 'yes', 365);
+            document.getElementById('cookie-alert').style.display = 'none';
+        };
+    </script>
+</body>
+</html>
+<script src="assets/js/router.js"></script>

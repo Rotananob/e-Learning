@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini AI Voice Chatbot - Male Voice</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;700&display=swap');
+        body { font-family: 'Kantumruy Pro', sans-serif; background-color: #f0f2f5; }
+        .chat-area { height: calc(100vh - 180px); }
+        .msg-bubble { max-width: 85%; position: relative; animation: fadeIn 0.2s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .bot-msg { background: white; border-bottom-left-radius: 4px; }
+        .user-msg { background: #4f46e5; color: white; border-bottom-right-radius: 4px; }
+        
+        .loading-dots span {
+            height: 6px; width: 6px; background-color: #4f46e5; display: inline-block;
+            border-radius: 50%; opacity: 0.4; animation: bounce 1s infinite;
+        }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+        .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        .playing-icon { animation: pulse 1s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    </style>
+</head>
+<body class="flex flex-col h-screen max-w-3xl mx-auto shadow-2xl bg-white">
+
+    <!-- Header Section -->
+    <header class="bg-white border-b p-4 flex justify-between items-center sticky top-0 z-10">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white shadow-lg">
+                <i class="fas fa-user-tie text-lg"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-gray-800 leading-none">Smart Khmer Chatbot</h1>
+                <div class="flex items-center space-x-1 mt-1">
+                    <span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+                    <span class="text-[10px] text-gray-400 font-bold uppercase">Male Voice Active (Charon)</span>
+                </div>
+            </div>
+        </div>
+        <button onclick="location.reload()" class="w-9 h-9 flex items-center justify-center text-gray-400 hover:text-indigo-600 transition">
+            <i class="fas fa-redo-alt"></i>
+        </button>
+    </header>
+
+    <!-- Chat Messages Window -->
+    <main id="chat-window" class="flex-1 overflow-y-auto p-4 space-y-6 bg-slate-50 chat-area">
+        <div class="flex justify-start">
+            <div class="msg-bubble bot-msg p-4 rounded-2xl shadow-sm border border-gray-100">
+                <p class="text-gray-700 leading-relaxed">សួស្តី! ខ្ញុំបានប្តូរមកប្រើសំឡេងបុរសរួចរាល់ហើយ។ តើអ្នកចង់ឱ្យខ្ញុំជួយអ្វីផ្សេងទៀតដែរឬទេ?</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- UI State Indicators -->
+    <div id="status-ui" class="hidden px-6 py-2">
+        <div class="flex items-center space-x-2 text-indigo-600">
+            <div class="loading-dots"><span></span><span></span><span></span></div>
+            <span class="text-xs font-medium italic" id="status-text">Gemini កំពុងគិត...</span>
+        </div>
+    </div>
+
+    <audio id="audio-player" class="hidden"></audio>
+
+    <!-- Input Control Section -->
+    <footer class="p-4 bg-white border-t">
+        <div class="max-w-4xl mx-auto">
+            <div class="relative flex items-center">
+                <input type="text" id="user-input" 
+                    class="w-full bg-gray-100 border-none rounded-2xl pl-5 pr-14 py-4 focus:ring-2 focus:ring-indigo-500 outline-none transition text-gray-700 shadow-inner"
+                    placeholder="សួរសំណួររបស់អ្នក...">
+                <button id="send-btn" 
+                    class="absolute right-2 bg-indigo-600 text-white w-10 h-10 rounded-xl flex items-center justify-center hover:bg-indigo-700 transition shadow-lg active:scale-95 disabled:opacity-50">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const apiKey = "AIzaSyBKiZqlO0QcRZ6F3tom-BIMnIn6bR50wV4"; // API Key will be provided at runtime
+        const chatWindow = document.getElementById('chat-window');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+        const statusUi = document.getElementById('status-ui');
+        const statusText = document.getElementById('status-text');
+        const audioPlayer = document.getElementById('audio-player');
+
+        function pcmToWav(pcmData, sampleRate) {
+            const buffer = new ArrayBuffer(44 + pcmData.length * 2);
+            const view = new DataView(buffer);
+            const writeString = (offset, string) => {
+                for (let i = 0; i < string.length; i++) view.setUint8(offset + i, string.charCodeAt(i));
+            };
+            writeString(0, 'RIFF');
+            view.setUint32(4, 32 + pcmData.length * 2, true);
+            writeString(8, 'WAVE');
+            writeString(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, 1, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
+            view.setUint16(34, 16, true);
+            writeString(36, 'data');
+            view.setUint32(40, pcmData.length * 2, true);
+            let offset = 44;
+            for (let i = 0; i < pcmData.length; i++, offset += 2) view.setInt16(offset, pcmData[i], true);
+            return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+        async function fetchAudio(text) {
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: text }] }],
+                        generationConfig: {
+                            responseModalities: ["AUDIO"],
+                            speechConfig: { 
+                                voiceConfig: { 
+                                    prebuiltVoiceConfig: { 
+                                        voiceName: "Charon" // ប្តូរទៅជា "Charon" សម្រាប់សំឡេងបុរស
+                                    } 
+                                } 
+                            }
+                        }
+                    })
+                });
+                const result = await response.json();
+                const audioDataB64 = result.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+                if (!audioDataB64) return null;
+
+                const binaryString = atob(audioDataB64);
+                const bytes = new Uint8Array(binaryString.length);
+                for (let i = 0; i < binaryString.length; i++) bytes[i] = binaryString.charCodeAt(i);
+                const pcmData = new Int16Array(bytes.buffer);
+                return pcmToWav(pcmData, 24000);
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function appendBotMessage(text) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flex justify-start';
+            
+            const bubble = document.createElement('div');
+            bubble.className = 'msg-bubble bot-msg p-4 rounded-2xl shadow-sm border border-gray-100';
+            
+            const content = document.createElement('p');
+            content.className = "leading-relaxed text-gray-800";
+            content.innerText = text;
+            bubble.appendChild(content);
+
+            const actionContainer = document.createElement('div');
+            actionContainer.className = "mt-3 pt-3 border-t border-gray-50 flex items-center space-x-2";
+            
+            const playBtn = document.createElement('button');
+            playBtn.className = "flex items-center space-x-2 text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-indigo-100 transition";
+            playBtn.innerHTML = `<i class="fas fa-volume-up"></i> <span>ស្ដាប់សំឡេង</span>`;
+            
+            actionContainer.appendChild(playBtn);
+            bubble.appendChild(actionContainer);
+            wrapper.appendChild(bubble);
+            chatWindow.appendChild(wrapper);
+            chatWindow.scrollTo({ top: chatWindow.scrollHeight, behavior: 'smooth' });
+
+            playBtn.disabled = true;
+            playBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> <span>កំពុងរៀបចំសំឡេងបុរស...</span>`;
+            
+            fetchAudio(text).then(blob => {
+                if (blob) {
+                    const url = URL.createObjectURL(blob);
+                    playBtn.disabled = false;
+                    playBtn.innerHTML = `<i class="fas fa-play"></i> <span>ស្ដាប់ចម្លើយ</span>`;
+                    playBtn.onclick = () => {
+                        audioPlayer.src = url;
+                        audioPlayer.play();
+                        playBtn.innerHTML = `<i class="fas fa-volume-up playing-icon"></i> <span>កំពុងអាន...</span>`;
+                        audioPlayer.onended = () => {
+                            playBtn.innerHTML = `<i class="fas fa-play"></i> <span>ស្ដាប់ម្ដងទៀត</span>`;
+                        };
+                    };
+                    playBtn.click(); // Auto-play
+                } else {
+                    playBtn.classList.add('hidden');
+                }
+            });
+        }
+
+        async function handleChat() {
+            const prompt = userInput.value.trim();
+            if (!prompt) return;
+
+            const userWrapper = document.createElement('div');
+            userWrapper.className = 'flex justify-end';
+            const userBubble = document.createElement('div');
+            userBubble.className = 'msg-bubble user-msg p-4 rounded-2xl shadow-sm';
+            userBubble.innerText = prompt;
+            userWrapper.appendChild(userBubble);
+            chatWindow.appendChild(userWrapper);
+
+            userInput.value = '';
+            statusUi.classList.remove('hidden');
+            statusText.innerText = "Gemini កំពុងគិត...";
+            sendBtn.disabled = true;
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }],
+                        systemInstruction: { parts: [{ text: "Respond as a helpful AI in natural Khmer. Keep responses clear and relatively concise." }] }
+                    })
+                });
+
+                const result = await response.json();
+                if (result.error) throw new Error(result.error.message);
+
+                const aiText = result.candidates?.[0]?.content?.parts?.[0]?.text || "មិនមានចម្លើយ។";
+                appendBotMessage(aiText);
+
+            } catch (error) {
+                const errWrapper = document.createElement('div');
+                errWrapper.className = 'flex justify-start';
+                errWrapper.innerHTML = `<div class="msg-bubble p-4 rounded-2xl bg-red-50 text-red-600 text-xs border border-red-100">បញ្ហា៖ ${error.message}</div>`;
+                chatWindow.appendChild(errWrapper);
+            } finally {
+                statusUi.classList.add('hidden');
+                sendBtn.disabled = false;
+                chatWindow.scrollTo({ top: chatWindow.scrollHeight, behavior: 'smooth' });
+            }
+        }
+
+        sendBtn.addEventListener('click', handleChat);
+        userInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleChat(); });
+    </script>
+</body>
+</html>

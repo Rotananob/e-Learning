@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team</title>
+    <link rel="stylesheet" href="assets/css/welcome.css">
+    <link rel="icon" href="assets/css/fonts/images/logo.png" type="image/x-icon">
+</head>
+<body>
+    <header class="about-hero">
+        <div class="hero-top">
+          <a href="about-us.html" class="back-link">← Back</a>
+          <img src="assets/css/fonts/images/logo.png" alt="RotanaNOB Logo" class="about-logo">
+        </div>
+        <h1>Meet the <span style="color:#2563eb">RotanaNOB</span> Team</h1>
+        <p class="about-lead">A passionate group of developers, educators, and creators dedicated to IT education in Cambodia.</p>
+    </header>
+    <div class="container">
+        <h2 class="section-title">Developer & Team</h2>
+                <div class="team-section">
+                        <article class="team-member card">
+                                <img src="assets/css/fonts/images/logo.png" alt="Rotana Nob" class="team-avatar">
+                                <div class="team-name">Rotana Nob</div>
+                                <div class="team-role">Founder & Lead Developer</div>
+                                <p class="team-bio">Founder of RotanaNOB. Builds lessons, designs curriculum and maintains the platform.</p>
+                                <div class="team-links">
+                                    <a href="mailto:rotana@example.com" title="Email"><i class="fa fa-envelope"></i></a>
+                                    <a href="#" title="GitHub"><i class="fa fa-github"></i></a>
+                                    <a href="#" title="LinkedIn"><i class="fa fa-linkedin"></i></a>
+                                </div>
+                        </article>
+
+                        <article class="team-member card">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Sokha Kim" class="team-avatar">
+                                <div class="team-name">Sokha Kim</div>
+                                <div class="team-role">Frontend Engineer</div>
+                                <p class="team-bio">Creates responsive UI and improves accessibility across the site.</p>
+                                <div class="team-links">
+                                    <a href="mailto:sokha@example.com" title="Email"><i class="fa fa-envelope"></i></a>
+                                    <a href="#" title="GitHub"><i class="fa fa-github"></i></a>
+                                </div>
+                        </article>
+
+                        <article class="team-member card">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Dara Chan" class="team-avatar">
+                                <div class="team-name">Dara Chan</div>
+                                <div class="team-role">Content Specialist</div>
+                                <p class="team-bio">Produces Khmer-language lessons and manages course content and community support.</p>
+                                <div class="team-links">
+                                    <a href="mailto:dara@example.com" title="Email"><i class="fa fa-envelope"></i></a>
+                                </div>
+                        </article>
+                </div>
+
+                <div class="more-team">
+                    <a href="about-us.html" class="cta-outline">Learn more about our project</a>
+                </div>
+        <h2 class="section-title">Contact</h2>
+        <p>For more information or support, please reach out to us via our <a href="contact.html" style="color:#2563eb;text-decoration:underline;">contact page</a>.</p>
+    </div>
+    <style>
+    /* layout and hero */
+    .about-hero { display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(120deg,#2563eb 60%,#38bdf8 100%); color: #fff; padding: 36px 12px 28px 12px; border-radius: 0 0 22px 22px; box-shadow: 0 4px 24px #2563eb22; margin-bottom: 18px; }
+    .hero-top { display:flex; align-items:center; gap:12px; }
+    .back-link { color:#fff; text-decoration:none; margin-right:8px; font-weight:600; background: rgba(255,255,255,0.08); padding:6px 10px; border-radius:8px; }
+    .about-logo { width: 72px; height: 72px; border-radius: 50%; box-shadow: 0 2px 12px #2563eb44; margin-bottom: 12px; background: #fff; object-fit: cover; }
+    .about-lead { font-size: 1.05em; margin-top: 8px; color: #e0e7ef; max-width: 680px; text-align: center; }
+    .section-title { color: #ffffff; margin-top: 20px; margin-bottom: 12px; font-size: 1.1em; letter-spacing: 0.6px; }
+
+    /* team grid */
+    .team-section { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 18px; margin: 16px 0 28px 0; }
+    .card.team-member { background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 8px 28px rgba(2,6,23,0.06); text-align:center; }
+    .team-avatar { width: 84px; height: 84px; border-radius: 50%; object-fit:cover; margin: 0 auto 10px auto; box-shadow: 0 6px 18px rgba(37,99,235,0.12); }
+    .team-name { font-weight:700; color:#0f1724; font-size:1.05em; }
+    .team-role { color:#6b7280; font-size:0.95em; margin-bottom:8px; }
+    .team-bio { color:#334155; font-size:0.95em; margin:8px 6px 10px 6px; }
+    .team-links { display:flex; gap:10px; justify-content:center; }
+    .team-links a { color:#2563eb; text-decoration:none; font-size:1.05em; padding:8px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; }
+
+    .more-team { text-align:center; margin-top:8px; }
+
+    /* responsive */
+    @media (max-width:800px) { .about-lead { max-width: 92%; } }
+    @media (max-width:600px) { .about-hero { padding: 24px 6px 18px 6px; } .team-avatar { width:64px; height:64px; } .card.team-member { padding:12px; } }
+    </style>
+</body>
+</html>

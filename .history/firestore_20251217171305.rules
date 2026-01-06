@@ -1,0 +1,114 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper: validate certificate payloads
+    function isCertificateData(data, expectedUserId) {
+      return data.userId == expectedUserId
+        && data.issuedAt is timestamp
+        && data.courseId is string
+        && data.certId is string
+        && (data.completed == true || (data.progress is number && data.progress >= 100));
+    }
+
+    // Posts (preserve existing behavior)
+    match /posts/{postId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+
+      allow update: if request.auth != null && (
+        request.auth.uid == resource.data.userId
+        || request.resource.data.keys().hasOnly(resource.data.keys())
+      );
+
+      allow delete: if false;
+
+      match /comments/{commentId} {
+        allow read: if true;
+        allow create: if request.auth != null;
+        allow update: if request.auth != null && resource.data.userId == request.auth.uid;
+        allow delete: if false;
+      }
+
+      match /reactions/{reactionId} {
+        allow read: if true;
+        allow create: if request.auth != null;
+        allow delete, update: if request.auth != null && request.auth.uid == resource.data.userId;
+      }
+
+      match /shares/{shareId} {
+        allow read: if true;
+        allow create: if request.auth != null;
+        allow delete: if false;
+      }
+    }
+
+    // Notifications
+    match /notifications/{userId} {
+      allow read, update, delete: if request.auth != null && request.auth.uid == userId;
+      allow create: if false;
+    }
+
+    // Private certificates: only owner can read/create in their user subcollection
+    match /users/{userId}/certificates/{certId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      // Only the authenticated user may create their certificate and it must pass validation
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && isCertificateData(request.resource.data, userId);
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // Favorites: per-user favorites stored in a small doc under users/{userId}/favorites/{favId}
+    // Owners may read/write their own favorites list; ensure payload is a list
+    match /users/{userId}/favorites/{favId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.items is list;
+
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Public certificates used for verification (readable by anyone).
+    // Creation restricted: authenticated and must claim their own userId; no edits/deletes.
+    match /publicCertificates/{certId} {
+      allow read: if true;
+      // Public verification copy: creator must be authenticated owner and certificate must be valid
+      allow create: if request.auth != null
+        && request.resource.data.userId == request.auth.uid
+        && isCertificateData(request.resource.data, request.auth.uid);
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // Leaderboard / weeklyStudyTime: readable by everyone; only owner may write their own record.
+    // `minutes` must be numeric and `userId` must match auth.uid when creating/updating.
+    match /weeklyStudyTime/{userId} {
+      allow read: if true;
+
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.userId == userId
+        && request.resource.data.minutes is number;
+
+      allow update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.userId == userId
+        && request.resource.data.minutes is number;
+
+      allow delete: if false;
+    }
+
+
+    // Presence: online/offline status for users
+    match /presence/{userId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Deny everything else by default (implicit)
+  }
+}

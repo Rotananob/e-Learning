@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rotana AI Tutor | Fixed & Professional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Kantumruy Pro', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#93c5fd', 400: '#60a5fa',
+                            500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 800: '#1e40af', 900: '#1e3a8a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: radial-gradient(circle at top left, #f8fafc, #e2e8f0);
+            height: 100dvh;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .chat-container::-webkit-scrollbar { width: 4px; }
+        .chat-container::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+        .message-anim {
+            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(147, 51, 234, 0.2) 100%);
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: -1;
+            animation: move 20s infinite alternate;
+        }
+
+        .ai-content p { margin-bottom: 0.75rem; }
+        .ai-content ul { padding-left: 1.25rem; margin-bottom: 0.75rem; list-style-type: disc; }
+        .ai-content li { margin-bottom: 0.25rem; }
+    </style>
+</head>
+<body class="font-sans antialiased text-slate-900">
+
+    <div class="blob"></div>
+    <div class="blob" style="bottom: 0; right: 0; animation-delay: -5s;"></div>
+
+    <div class="h-full w-full flex flex-col max-w-[1600px] mx-auto p-0 sm:p-4 md:p-6 lg:p-8">
+        
+        <!-- Header -->
+        <header class="flex items-center justify-between px-6 py-4 mb-0 sm:mb-4 glass-panel sm:rounded-2xl shadow-sm z-10 relative">
+            <div class="flex items-center gap-4">
+                <div class="h-10 w-10 bg-brand-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">R</div>
+                <div class="flex flex-col">
+                    <h1 class="text-base sm:text-lg font-bold bg-gradient-to-r from-brand-600 to-indigo-600 bg-clip-text text-transparent">Rotana eLearn AI Assistant</h1>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                        <span class="text-[10px] font-medium text-slate-500 uppercase">System Ready</span>
+                    </div>
+                </div>
+            </div>
+            <button onclick="clearHistory()" class="p-2 text-slate-400 hover:text-red-500 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+            </button>
+        </header>
+
+        <!-- Main Content -->
+        <div class="flex-grow flex flex-col lg:flex-row gap-6 overflow-hidden min-h-0">
+            <!-- Sidebar -->
+            <aside class="hidden lg:flex flex-col w-80 space-y-4 shrink-0 overflow-y-auto">
+                <div class="glass-panel rounded-3xl p-6">
+                    <h2 class="text-sm font-bold mb-4 italic">គន្លឹះក្នុងការសួរ</h2>
+                    <div class="space-y-2">
+                        <button onclick="fillInput('តើ HTML គឺជាអ្វី?')" class="w-full text-left p-3 text-xs bg-white/50 hover:bg-white rounded-xl border border-slate-100 transition-all">"តើ HTML គឺជាអ្វី?"</button>
+                        <button onclick="fillInput('ពន្យល់ពី CSS Grid')" class="w-full text-left p-3 text-xs bg-white/50 hover:bg-white rounded-xl border border-slate-100 transition-all">"ពន្យល់ពី CSS Grid"</button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Chat Main -->
+            <main class="flex-grow flex flex-col glass-panel sm:rounded-[2rem] shadow-xl border border-white/50 overflow-hidden relative">
+                <div id="chat-viewport" class="flex-grow overflow-y-auto p-4 sm:p-6 space-y-6 chat-container">
+                    <!-- Welcome Message -->
+                    <div id="empty-state" class="flex flex-col items-center justify-center h-full text-center">
+                        <div class="w-16 h-16 bg-brand-100 text-brand-600 rounded-full flex items-center justify-center mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
+                        </div>
+                        <h2 class="text-xl font-bold">សួស្តី! ខ្ញុំគឺ Rotana AI</h2>
+                        <p class="text-sm text-slate-500 mt-2">សួរសំណួរ ឬផ្ញើរូបភាពលំហាត់មកខ្ញុំបាន!</p>
+                    </div>
+                </div>
+
+                <!-- Typing State -->
+                <div id="typing-state" class="hidden px-6 py-2 flex items-center gap-2">
+                    <div class="flex gap-1">
+                        <span class="w-1.5 h-1.5 bg-brand-400 rounded-full animate-bounce"></span>
+                        <span class="w-1.5 h-1.5 bg-brand-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+                        <span class="w-1.5 h-1.5 bg-brand-400 rounded-full animate-bounce" style="animation-delay: 0.4s"></span>
+                    </div>
+                    <span class="text-[10px] text-slate-400 font-bold uppercase">AI កំពុងគិត...</span>
+                </div>
+
+                <!-- Input Area -->
+                <div class="p-4 sm:p-6 bg-white/80 border-t border-slate-100">
+                    <form id="chat-form" class="max-w-4xl mx-auto flex items-end gap-2">
+                        <textarea id="user-input" rows="1" class="flex-grow bg-white border border-slate-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 resize-none overflow-hidden" placeholder="សរសេរនៅទីនេះ..."></textarea>
+                        
+                        <label for="file-upload" class="cursor-pointer p-3 bg-slate-100 rounded-xl hover:bg-slate-200 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                            <input id="file-upload" type="file" accept="image/*" class="hidden" />
+                        </label>
+
+                        <button type="submit" class="bg-brand-600 text-white p-3.5 rounded-xl shadow-lg hover:bg-brand-700 active:scale-95 transition-all">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" /></svg>
+                        </button>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // --- API Integration (Using Canvas API directly for 100% stability) ---
+        const apiKey = ""; // Canvas provides this automatically
+        const chatViewport = document.getElementById('chat-viewport');
+        const chatForm = document.getElementById('chat-form');
+        const userInput = document.getElementById('user-input');
+        const typingState = document.getElementById('typing-state');
+        const emptyState = document.getElementById('empty-state');
+        const fileInput = document.getElementById('file-upload');
+
+        let currentFileBase64 = null;
+
+        // Function to handle API with exponential backoff
+        async function callGemini(prompt, base64Image = null) {
+            const systemPrompt = "You are Rotana AI, a professional educational assistant for Rotana E-Learning, owned by Rotana NOB. Respond in Khmer. Be helpful and encouraging.";
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            const parts = [{ text: prompt }];
+            if (base64Image) {
+                parts.push({ inlineData: { mimeType: "image/png", data: base64Image } });
+            }
+
+            const payload = {
+                contents: [{ parts: parts }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    if (response.ok) {
+                        const data = await response.json();
+                        return data.candidates[0].content.parts[0].text;
+                    }
+                    // Wait before retry
+                    await new Promise(r => setTimeout(r, Math.pow(2, i) * 1000));
+                } catch (e) {
+                    if (i === 4) throw e;
+                }
+            }
+            throw new Error("Failed after retries");
+        }
+
+        // --- UI Logic ---
+        function createMessage(role, content, isImage = false) {
+            if (emptyState) emptyState.style.display = 'none';
+            
+            const div = document.createElement('div');
+            div.className = `flex ${role === 'user' ? 'justify-end' : 'justify-start'} mb-4 message-anim`;
+            
+            const bubble = document.createElement('div');
+            bubble.className = role === 'user' 
+                ? "bg-brand-600 text-white px-4 py-2 rounded-2xl rounded-tr-none text-sm shadow-sm"
+                : "bg-white border border-slate-100 text-slate-700 px-4 py-3 rounded-2xl rounded-tl-none text-sm shadow-sm ai-content";
+
+            if (isImage) {
+                bubble.innerHTML = `<img src="data:image/png;base64,${content}" class="max-w-[200px] rounded-lg" />`;
+            } else if (role === 'bot') {
+                bubble.innerHTML = content.replace(/\n/g, '<br>');
+            } else {
+                bubble.innerText = content;
+            }
+
+            div.appendChild(bubble);
+            chatViewport.appendChild(div);
+            chatViewport.scrollTop = chatViewport.scrollHeight;
+        }
+
+        chatForm.onsubmit = async (e) => {
+            e.preventDefault();
+            const text = userInput.value.trim();
+            const img = currentFileBase64;
+
+            if (!text && !img) return;
+
+            if (text) createMessage('user', text);
+            if (img) createMessage('user', img, true);
+
+            userInput.value = '';
+            userInput.style.height = 'auto';
+            currentFileBase64 = null;
+            typingState.classList.remove('hidden');
+
+            try {
+                const response = await callGemini(text || "សូមជួយពិនិត្យរូបភាពនេះ", img);
+                createMessage('bot', response);
+            } catch (err) {
+                createMessage('bot', "សូមអភ័យទោស! ប្រព័ន្ធមានបញ្ហាបច្ចេកទេសបន្តិច។ សូមសាកល្បងម្ដងទៀត។");
+            } finally {
+                typingState.classList.add('hidden');
+            }
+        };
+
+        fileInput.onchange = (e) => {
+            const file = e.target.files[0];
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                currentFileBase64 = reader.result.split(',')[1];
+                userInput.placeholder = "រូបភាពត្រូវបានភ្ជាប់! សូមសួរសំណួរ...";
+            };
+            if (file) reader.readAsDataURL(file);
+        };
+
+        userInput.oninput = function() {
+            this.style.height = 'auto';
+            this.style.height = this.scrollHeight + 'px';
+        };
+
+        function fillInput(val) {
+            userInput.value = val;
+            userInput.dispatchEvent(new Event('input'));
+        }
+
+        function clearHistory() {
+            if (confirm("លុបប្រវត្តិជជែក?")) window.location.reload();
+        }
+    </script>
+</body>
+</html>

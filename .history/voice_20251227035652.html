@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini AI Khmer Chatbot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;700&display=swap');
+        
+        body {
+            font-family: 'Kantumruy Pro', sans-serif;
+            background-color: #f0f2f5;
+        }
+        .chat-container {
+            height: calc(100vh - 160px);
+        }
+        .message-bubble {
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+        .typing-indicator span {
+            height: 8px;
+            width: 8px;
+            float: left;
+            margin: 0 1px;
+            background-color: #9ca3af;
+            display: block;
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: typing 1s infinite;
+        }
+        .typing-indicator span:nth-child(1) { animation-delay: 0.1s; }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes typing {
+            0% { transform: translateY(0px); }
+            28% { transform: translateY(-5px); }
+            44% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-blue-600 text-white p-4 shadow-md flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <i class="fas fa-robot text-2xl"></i>
+            <h1 class="text-xl font-bold">Rotana Gemini Chatbot</h1>
+        </div>
+        <div class="text-sm bg-blue-700 px-3 py-1 rounded-full">
+            ភាសាខ្មែរ + សំឡេង
+        </div>
+    </header>
+
+    <!-- Chat Area -->
+    <main id="chat-box" class="chat-container flex-1 overflow-y-auto p-4 space-y-4">
+        <!-- Welcome Message -->
+        <div class="flex justify-start">
+            <div class="message-bubble bg-white p-3 rounded-lg shadow-sm border border-gray-200">
+                <p class="text-gray-800">សួស្តី! ខ្ញុំជាជំនួយការ AI។ តើអ្នកមានសំណួរអ្វីខ្លះទាក់ទងនឹងមេរៀន?</p>
+                <button onclick="speakText(this.previousElementSibling.innerText)" class="mt-2 text-blue-500 hover:text-blue-700">
+                    <i class="fas fa-volume-up"></i> <span class="text-xs text-blue-500">ស្តាប់</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Typing Indicator (Hidden by default) -->
+    <div id="typing-ui" class="hidden px-6 py-2">
+        <div class="typing-indicator flex items-center">
+            <span class="mr-1"></span>
+            <span class="mr-1"></span>
+            <span></span>
+            <span class="ml-2 text-xs text-gray-500">Gemini កំពុងគិត...</span>
+        </div>
+    </div>
+
+    <!-- Input Area -->
+    <footer class="p-4 bg-white border-t border-gray-200">
+        <div class="max-w-4xl mx-auto flex space-x-2">
+            <input type="text" id="user-input" 
+                   class="flex-1 border border-gray-300 rounded-full px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                   placeholder="វាយសំណួររបស់អ្នកនៅទីនេះ...">
+            <button id="send-btn" class="bg-blue-600 text-white w-12 h-12 rounded-full flex items-center justify-center hover:bg-blue-700 transition shadow-lg">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        // --- កន្លែងដាក់ API KEY ---
+        const apiKey = ""; // សូមដាក់ Gemini API Key របស់អ្នកនៅទីនេះ
+
+        const chatBox = document.getElementById('chat-box');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+        const typingUi = document.getElementById('typing-ui');
+
+        // មុខងារអានសំឡេងខ្មែរ (Web Speech API)
+        function speakText(text) {
+            // បញ្ឈប់សំឡេងដែលកំពុងអានមុនសិន (បើមាន)
+            window.speechSynthesis.cancel();
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'km-KH'; // កំណត់ជាភាសាខ្មែរ
+            utterance.rate = 0.9;      // ល្បឿនអាន
+            utterance.pitch = 1;
+
+            // រកមើលសំឡេងខ្មែរដែលមានក្នុង System
+            const voices = window.speechSynthesis.getVoices();
+            const khmerVoice = voices.find(v => v.lang.includes('KH') || v.lang.includes('km'));
+            if (khmerVoice) utterance.voice = khmerVoice;
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // បង្ហាញសារក្នុងអេក្រង់
+        function appendMessage(role, text) {
+            const wrapper = document.createElement('div');
+            wrapper.className = role === 'user' ? 'flex justify-end' : 'flex justify-start';
+
+            const bubble = document.createElement('div');
+            bubble.className = `message-bubble p-3 rounded-lg shadow-sm ${
+                role === 'user' ? 'bg-blue-500 text-white' : 'bg-white text-gray-800 border border-gray-200'
+            }`;
+
+            const messageContent = document.createElement('p');
+            messageContent.innerText = text;
+            bubble.appendChild(messageContent);
+
+            // បន្ថែមប៊ូតុងអាន ប្រសិនបើជាសាររបស់ AI
+            if (role === 'bot') {
+                const voiceBtn = document.createElement('button');
+                voiceBtn.className = "mt-2 text-blue-500 hover:text-blue-700 flex items-center space-x-1";
+                voiceBtn.innerHTML = `<i class="fas fa-volume-up"></i> <span class="text-xs">ស្តាប់</span>`;
+                voiceBtn.onclick = () => speakText(text);
+                bubble.appendChild(voiceBtn);
+            }
+
+            wrapper.appendChild(bubble);
+            chatBox.appendChild(wrapper);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // មុខងារហៅទៅ Gemini API
+        async function sendMessage() {
+            const prompt = userInput.value.trim();
+            if (!prompt) return;
+
+            if (!apiKey) {
+                alert("សូមដាក់ API Key ក្នុងកូដជាមុនសិន!");
+                return;
+            }
+
+            // បង្ហាញសាររបស់ User
+            appendMessage('user', prompt);
+            userInput.value = '';
+
+            // បង្ហាញ Loading
+            typingUi.classList.remove('hidden');
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }]
+                    })
+                });
+
+                const data = await response.json();
+                const aiResponse = data.candidates[0].content.parts[0].text;
+
+                // បង្ហាញសាររបស់ AI
+                appendMessage('bot', aiResponse);
+
+            } catch (error) {
+                appendMessage('bot', "សូមអភ័យទោស មានបញ្ហាក្នុងការភ្ជាប់ទៅកាន់ Server។");
+                console.error(error);
+            } finally {
+                typingUi.classList.add('hidden');
+            }
+        }
+
+        // Event Listeners
+        sendBtn.addEventListener('click', sendMessage);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // Load voices ទុកមុន (សម្រាប់ Browser ខ្លះ)
+        window.speechSynthesis.getVoices();
+    </script>
+</body>
+</html>

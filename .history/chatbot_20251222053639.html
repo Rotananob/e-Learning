@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rotana AI Tutor | Premium Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Kantumruy Pro', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff', 100: '#e0effe', 200: '#bae0fd', 300: '#7cc7fb', 400: '#38a9f8',
+                            500: '#0e8de9', 600: '#026fc7', 700: '#0358a1', 800: '#074b85', 900: '#0c3f6e'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: #f8fafc;
+            height: 100dvh;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .chat-container::-webkit-scrollbar { width: 5px; }
+        .chat-container::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+
+        .message-anim {
+            animation: slideUp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .bg-mesh {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-color: #f8fafc;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(14, 141, 233, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(14, 141, 233, 0.1) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(168, 85, 247, 0.1) 0px, transparent 50%);
+        }
+
+        .ai-content { line-height: 1.8; }
+        .ai-content p { margin-bottom: 0.85rem; }
+        .ai-content ul { padding-left: 1.5rem; margin-bottom: 1rem; list-style-type: none; }
+        .ai-content li { margin-bottom: 0.5rem; position: relative; }
+        .ai-content li::before {
+            content: "•";
+            color: #0e8de9;
+            font-weight: bold;
+            display: inline-block; 
+            width: 1em;
+            margin-left: -1em;
+        }
+        
+        .logo-img { object-fit: contain; transition: transform 0.3s ease; }
+    </style>
+</head>
+<body class="font-sans antialiased text-slate-900">
+
+    <div class="bg-mesh"></div>
+
+    <div class="h-full w-full flex flex-col max-w-[1400px] mx-auto p-0 sm:p-4 md:p-6">
+        
+        <!-- Header -->
+        <header class="flex items-center justify-between px-6 py-3 mb-0 sm:mb-4 glass-panel sm:rounded-2xl shadow-sm z-10 relative border-b sm:border-b-0">
+            <div class="flex items-center gap-3">
+                <div class="h-12 w-12 flex items-center justify-center">
+                    <img src="logo.png" alt="Rotana Logo" class="logo-img h-full w-full" onerror="this.src='https://ui-avatars.com/api/?name=Rotana&background=0e8de9&color=fff'">
+                </div>
+                <div class="flex flex-col">
+                    <h1 class="text-base sm:text-xl font-bold bg-gradient-to-r from-brand-700 to-indigo-600 bg-clip-text text-transparent">Rotana eLearn AI Assistant</h1>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                        <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">សេវាកម្មកំពុងដំណើរការ</span>
+                    </div>
+                </div>
+            </div>
+            <button onclick="clearHistory()" class="p-2.5 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+            </button>
+        </header>
+
+        <div class="flex-grow flex flex-col lg:flex-row gap-6 overflow-hidden min-h-0">
+            <!-- Sidebar -->
+            <aside class="hidden lg:flex flex-col w-72 space-y-4 shrink-0">
+                <div class="glass-panel rounded-3xl p-6 h-full border border-white/40 flex flex-col">
+                    <div class="flex items-center gap-2 mb-6 text-brand-600">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                        <h2 class="text-sm font-bold uppercase">សំណួរពេញនិយម</h2>
+                    </div>
+                    <div class="space-y-3">
+                        <button onclick="fillInput('តើ HTML គឺជាអ្វី?')" class="w-full text-left p-4 text-xs font-medium bg-white/40 hover:bg-white rounded-2xl border border-slate-100 transition-all">"តើ HTML គឺជាអ្វី?"</button>
+                        <button onclick="fillInput('តើត្រូវរៀនកូដពីណាដំបូង?')" class="w-full text-left p-4 text-xs font-medium bg-white/40 hover:bg-white rounded-2xl border border-slate-100 transition-all">"តើត្រូវរៀនកូដពីណាដំបូង?"</button>
+                    </div>
+                    <div class="mt-auto p-4 bg-gradient-to-br from-brand-600 to-indigo-700 rounded-2xl text-white">
+                        <p class="text-[11px] font-medium opacity-80">ដៃគូរៀនសូត្រដ៏ឆ្លាតវៃ</p>
+                        <p class="text-xs font-bold mt-1">Rotana E-Learning</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Chat Main -->
+            <main class="flex-grow flex flex-col glass-panel sm:rounded-[2.5rem] shadow-2xl border border-white/60 overflow-hidden relative">
+                <div id="chat-viewport" class="flex-grow overflow-y-auto p-4 sm:p-8 space-y-8 chat-container">
+                    <div id="empty-state" class="flex flex-col items-center justify-center h-full text-center py-10">
+                        <img src="logo.png" alt="Rotana" class="w-24 h-24 mb-6 object-contain" onerror="this.src='https://ui-avatars.com/api/?name=Rotana&background=0e8de9&color=fff'">
+                        <h2 class="text-2xl font-bold text-slate-800">សួស្តីប្អូន! ខ្ញុំគឺ Rotana AI</h2>
+                        <p class="text-slate-500 mt-3 max-w-sm mx-auto">ខ្ញុំនៅទីនេះដើម្បីជួយប្អូនក្នុងការរៀនសូត្រ។</p>
+                    </div>
+                </div>
+
+                <div id="typing-state" class="hidden px-8 py-3 flex items-center gap-3">
+                    <div class="flex gap-1.5"><span class="w-2 h-2 bg-brand-500 rounded-full animate-bounce"></span><span class="w-2 h-2 bg-brand-500 rounded-full animate-bounce" style="animation-delay: 0.2s"></span><span class="w-2 h-2 bg-brand-500 rounded-full animate-bounce" style="animation-delay: 0.4s"></span></div>
+                    <span class="text-xs text-brand-600 font-bold uppercase tracking-widest">កំពុងស្វែងរកចម្លើយ...</span>
+                </div>
+
+                <div class="p-4 sm:p-8 bg-white/90 border-t border-slate-100">
+                    <form id="chat-form" class="max-w-4xl mx-auto flex items-end gap-3 bg-slate-50 p-2 rounded-[2rem] border border-slate-200">
+                        <label for="file-upload" class="cursor-pointer p-3 text-slate-500 hover:text-brand-600"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg><input id="file-upload" type="file" accept="image/*" class="hidden" /></label>
+                        <textarea id="user-input" rows="1" class="flex-grow bg-transparent border-none px-2 py-3 text-sm focus:ring-0 resize-none overflow-hidden" placeholder="តើប្អូនចង់សួរអ្វីខ្លះ?..."></textarea>
+                        <button type="submit" class="bg-brand-600 text-white h-12 w-12 rounded-full flex items-center justify-center shrink-0 shadow-lg"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" /></svg></button>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // បញ្ជាក់៖ បើចង់ឱ្យដើរក្នុង VS Code ប្អូនត្រូវយក API Key មកដាក់ក្នុងចន្លោះ "" ខាងក្រោមនេះ
+        const apiKey = ""; 
+
+        const chatViewport = document.getElementById('chat-viewport');
+        const chatForm = document.getElementById('chat-form');
+        const userInput = document.getElementById('user-input');
+        const typingState = document.getElementById('typing-state');
+        const emptyState = document.getElementById('empty-state');
+        const fileInput = document.getElementById('file-upload');
+        let currentFileBase64 = null;
+
+        async function callGemini(prompt, base64Image = null) {
+            // បើ apiKey នៅទទេ វានឹងប្រើសេវាកម្មរបស់ Canvas (តែពេលប្អូនយកទៅ VS Code ត្រូវតែដាក់ Key ខ្លួនឯង)
+            const apiToUse = apiKey || ""; 
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiToUse}`;
+
+            const parts = [{ text: prompt }];
+            if (base64Image) parts.push({ inlineData: { mimeType: "image/png", data: base64Image } });
+
+            const payload = {
+                contents: [{ parts: parts }],
+                systemInstruction: { parts: [{ text: "You are Rotana AI, a professional educational assistant. Respond in Khmer. Be polite and helpful." }] }
+            };
+
+            const response = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) throw new Error();
+            const data = await response.json();
+            return data.candidates[0].content.parts[0].text;
+        }
+
+        function createMessage(role, content, isImage = false) {
+            if (emptyState) emptyState.style.display = 'none';
+            const div = document.createElement('div');
+            div.className = `flex ${role === 'user' ? 'justify-end' : 'justify-start'} mb-6 message-anim`;
+            const bubble = document.createElement('div');
+            bubble.className = role === 'user' ? "bg-brand-600 text-white px-6 py-3 rounded-2xl rounded-tr-none text-sm shadow-md" : "bg-white border border-slate-100 text-slate-700 px-6 py-4 rounded-2xl rounded-tl-none text-sm shadow-sm ai-content max-w-[85%]";
+            if (isImage) bubble.innerHTML = `<img src="data:image/png;base64,${content}" class="max-w-[200px] rounded-lg" />`;
+            else bubble.innerHTML = content.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+            div.appendChild(bubble);
+            chatViewport.appendChild(div);
+            chatViewport.scrollTo({ top: chatViewport.scrollHeight, behavior: 'smooth' });
+        }
+
+        chatForm.onsubmit = async (e) => {
+            e.preventDefault();
+            const text = userInput.value.trim();
+            const img = currentFileBase64;
+            if (!text && !img) return;
+            if (text) createMessage('user', text);
+            if (img) createMessage('user', img, true);
+            userInput.value = '';
+            userInput.style.height = 'auto';
+            currentFileBase64 = null;
+            typingState.classList.remove('hidden');
+            try {
+                const res = await callGemini(text || "សូមពិនិត្យរូបភាព", img);
+                createMessage('bot', res);
+            } catch {
+                createMessage('bot', "សូមអភ័យទោស! សូមប្រាកដថាប្អូនបានដាក់ API Key ក្នុងកូដជួរទី ២១២។");
+            } finally { typingState.classList.add('hidden'); }
+        };
+
+        fileInput.onchange = (e) => {
+            const file = e.target.files[0];
+            const reader = new FileReader();
+            reader.onloadend = () => { currentFileBase64 = reader.result.split(',')[1]; userInput.placeholder = "📷 រូបភាពបានភ្ជាប់!"; };
+            if (file) reader.readAsDataURL(file);
+        };
+
+        userInput.oninput = function() { this.style.height = 'auto'; this.style.height = this.scrollHeight + 'px'; };
+        function fillInput(v) { userInput.value = v; userInput.dispatchEvent(new Event('input')); userInput.focus(); }
+        function clearHistory() { if(confirm("លុបប្រវត្តិជជែក?")) window.location.reload(); }
+    </script>
+</body>
+</html>
