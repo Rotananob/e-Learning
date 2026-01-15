@@ -1,25 +1,21 @@
 const express = require('express');
-// Prefer global fetch (Node 18+). If not available, try to load node-fetch (CJS/ESM compatibility).
-let fetchImported;
-try {
-  if (typeof globalThis.fetch === 'function') {
-    fetchImported = globalThis.fetch;
-  } else {
-    const nf = require('node-fetch');
-    fetchImported = nf.default || nf;
-    // attach to global so other libs can use fetch
-    globalThis.fetch = fetchImported;
-  }
-} catch (e) {
-  // If node-fetch isn't installed and global fetch is missing, requests to external APIs will fail.
-  console.warn('Warning: fetch is not available. Install node-fetch or use Node 18+.');
-}
 const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
+
+// Setup fetch for Node.js
+if (!globalThis.fetch) {
+  try {
+    const fetch = require('node-fetch');
+    globalThis.fetch = fetch;
+  } catch (e) {
+    console.warn('node-fetch not found. Please install: npm install node-fetch');
+  }
+}
+
 const app = express();
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '10mb' }));
 
 // Debug: log incoming requests to help tracing 404s
 app.use((req, res, next) => {
@@ -27,45 +23,72 @@ app.use((req, res, next) => {
   next();
 });
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY || 'AIzaSyCiH0F712lgYpZDL__IePbaD45n5DBqcYg';
-// Model name is configurable via env; default to gemini-1.5 to reduce token usage
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-1.5';
+const GEMINI_API_KEY = 'AIzaSyCiH0F712lgYpZDL__IePbaD45n5DBqcYg';
+const GEMINI_MODEL = 'gemini-1.5-flash';
 
 // Serve static assets from project root
 const PUBLIC_DIR = path.resolve(__dirname);
 app.use(express.static(PUBLIC_DIR, { index: false }));
 
-// New backend endpoint for chatbot (Gemini)
+// Chatbot endpoint
 app.post('/api/chatbot', async (req, res) => {
-  const { prompt, base64Image } = req.body;
-  const systemPrompt = `
-    You are Rotana elearning AI, created by "Rotana NOB" (ណុប រតនា).
-    LANGUAGE STYLE:
-    - Use natural Khmer slang like a real person (human-like).
-    - Use words like "ហ្នឹង", "អត់", "មែនតើ", "បាទបង", "ចា៎ប្អូន", "ម៉េចដែរ".
-    - Address user as "ប្អូន" or "បង" depending on context.
-    - Keep it friendly, encouraging, and NOT formal like a dictionary.
-    - Be very helpful with education but talk like a cool older sibling or friend.
-    - Website: https://rotana-elearningg.web.app
-  `;
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
-  const parts = [{ text: prompt }];
-  if (base64Image) parts.push({ inlineData: { mimeType: "image/png", data: base64Image } });
-  const payload = {
-    contents: [{ parts: parts }],
-    systemInstruction: { parts: [{ text: systemPrompt }] }
-  };
   try {
+    const { prompt, base64Image } = req.body;
+    
+    if (!prompt) {
+      return res.status(400).json({ error: 'សូមបញ្ចូលសំណួរ' });
+    }
+
+    const systemPrompt = `អ្នកគឺជា Rotana E-Learning AI ដែលបង្កើតដោយ "Rotana NOB" (ណុប រតនា)។
+
+របៀបនិយាយ:
+- ប្រើភាសាខ្មែរធម្មតាដូចមនុស្សពិត
+- ប្រើពាក្យដូចជា "ហ្នឹង", "អត់", "មែនតើ", "បាទបង", "ចា៎ប្អូន", "ម៉េចដែរ"
+- ហៅអ្នកប្រើប្រាស់ថា "ប្អូន" ឬ "បង"
+- និយាយដូចបងប្អូនជិតស្និទ្ធ មិនមែនផ្លូវការ
+- ជួយអប់រំដោយភាពរីករាយ
+- វេបសាយ: https://rotana-elearningg.web.app`;
+
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
+    
+    const parts = [{ text: `${systemPrompt}\n\nសំណួរ: ${prompt}` }];
+    if (base64Image) {
+      parts.push({ 
+        inlineData: { 
+          mimeType: "image/png", 
+          data: base64Image 
+        } 
+      });
+    }
+
+    const payload = {
+      contents: [{ parts }],
+      generationConfig: {
+        temperature: 0.7,
+        maxOutputTokens: 1000
+      }
+    };
+
     const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
+
+    if (!response.ok) {
+      throw new Error(`API Error: ${response.status}`);
+    }
+
     const data = await response.json();
-    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "សុំទោស ប្រព័ន្ធរវល់បន្តិច!";
+    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'សុំទោស ប្រព័ន្ធមានបញ្ហាបន្តិច!';
+    
     res.json({ reply });
-  } catch (err) {
-    res.status(500).json({ error: 'Gemini API error', details: err.message });
+  } catch (error) {
+    console.error('Chatbot error:', error);
+    res.status(500).json({ 
+      error: 'មានបញ្ហាក្នុងការឆ្លើយតប', 
+      details: error.message 
+    });
   }
 });
 
@@ -124,5 +147,5 @@ app.use((req, res, next) => {
   }
 });
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));

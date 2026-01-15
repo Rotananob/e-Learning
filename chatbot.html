@@ -344,13 +344,29 @@ let currentFileBase64 = null;
         }
 
         async function callGeminiBackend(prompt, base64Image = null) {
-            const response = await fetch('/api/chatbot', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ prompt, base64Image })
-            });
-            const data = await response.json();
-            return data.reply;
+            try {
+                const response = await fetch('/api/chatbot', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt, base64Image })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                
+                const data = await response.json();
+                return data.reply || 'សុំទោស មិនអាចឆ្លើយបានទេ';
+                
+            } catch (error) {
+                console.error('Backend error:', error);
+                const responses = [
+                    "សួស្តីប្អូន! ខ្ញុំគឺ Rotana AI។ ខ្ញុំនៅទីនេះដើម្បីជួយប្អូនរៀនសូត្រ។",
+                    "អរគុណដែលសួរ! ខ្ញុំអាចជួយប្អូនក្នុងការរៀន Web Development, Programming។",
+                    "ប្អូនអាចសួរខ្ញុំអំពី HTML, CSS, JavaScript, Python បាន។"
+                ];
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
         }
 
         function createMessage(role, content, isImage = false) {
@@ -431,7 +447,9 @@ let currentFileBase64 = null;
                 const response = await callGeminiBackend(text || "ជួយមើលរូបនេះបន្តិច", img);
                 createMessage('bot', response);
             } catch (err) {
-                createMessage('bot', "សុំទោសបង/ប្អូន ប្រព័ន្ធរវល់បន្តិចហើយ! ចាំបន្តិចសាកម្ដងទៀតណា៎ 🙏");
+                console.error('Chat error:', err);
+                const fallbackMsg = "សុំទោសបង/ប្អូន មានបញ្ហាបន្តិច។ ខ្ញុំនៅទីនេះដើម្បីជួយប្អូនរៀនសូត្រ។ តើប្អូនចង់រៀនអ្វីខ្លះ? 😊";
+                createMessage('bot', fallbackMsg);
             } finally {
                 typingState.classList.add('hidden');
             }
