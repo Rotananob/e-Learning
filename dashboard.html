@@ -4413,8 +4413,8 @@ if (window.firebase && firebase.auth) {
         }
       </style>
       <ul class="sidebar-menu">
-        <li style="display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:16px;">
-          <a href="/chatbot" target="_blank" rel="noopener" class="sidebar-chatbot-link chatbot-premium-btn-v2" title="Chatbot Premium">
+        <li style="display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:16px;width:100%;">
+          <a id="chatbotPremiumBtn" href="#" class="sidebar-chatbot-link chatbot-premium-btn-v2" title="Chatbot Premium">
             <span class="chatbot-premium-icon-v2">
               <img src="assets/css/fonts/images/logo.png" alt="Chatbot Logo" class="chatbot-logo-img chatbot-logo-img-angkor">
             </span>
@@ -4439,30 +4439,32 @@ if (window.firebase && firebase.auth) {
                               }
                               @media (max-width: 600px) {
                                 .chatbot-premium-btn-v2 {
-                                  padding: 18px 0 14px 0;
+                                  padding: 20px 0 16px 0;
+                                  width: 100%;
                                 }
                                 .chatbot-premium-icon-v2 {
-                                  width: 100%;
-                                  max-width: 60vw;
-                                  min-width: 48px;
+                                  width: 70px;
+                                  height: 70px;
+                                  min-width: 70px;
                                   margin: 0 auto;
                                   display: flex;
                                   align-items: center;
                                   justify-content: center;
                                 }
                                 .chatbot-logo-img-angkor {
-                                  width: 100%;
-                                  max-width: 60vw;
-                                  min-width: 48px;
-                                  height: auto;
+                                  width: 50px;
+                                  height: 50px;
                                   aspect-ratio: 1/1;
                                   object-fit: contain;
                                   display: block;
                                   margin: 0 auto;
                                 }
                                 .chatbot-premium-label-v2 {
-                                  font-size: 1.25em;
+                                  font-size: 1.1em;
                                   text-align: center;
+                                }
+                                .chatbot-premium-note-v2 {
+                                  font-size: 0.85em;
                                 }
                               }
                       .chatbot-premium-btn-v2 {
@@ -4479,6 +4481,9 @@ if (window.firebase && firebase.auth) {
                         text-decoration: none !important;
                         border: 2px solid #fff3;
                         transition: background 0.18s, box-shadow 0.18s, transform 0.13s;
+                        cursor: pointer;
+                        width: 100%;
+                        max-width: 100%;
                       }
                       .chatbot-premium-btn-v2:hover {
                         background: linear-gradient(120deg,#38bdf8 60%,#2563eb 100%);
@@ -4803,10 +4808,10 @@ if (window.firebase && firebase.auth) {
             <button class="btn-course" onclick="unlockPremiumCourse('Ai')">🔒 ចូលរៀន (សម្រាប់អ្នកមានលេខកូដ)</button>
           </div>
           <div class="course-card premium locked" data-category="Security">
-            <h3>🛡️ Ethical Hacking & Cyber Security <span style="color:#f59e0b;font-size:0.9em;">Premium</span> <span style="color:#dc2626;">🔒</span></h3>
-            <p>រៀនពី Ethical Hacking, Cyber Security, Penetration Testing</p>
+            <h3>🔐 Cybersecurity & Ethical Hacking <span style="color:#f59e0b;font-size:0.9em;">Premium</span> <span style="color:#dc2626;">🔒</span></h3>
+            <p>រៀនពី Security, Hacking, Penetration Testing</p>
             <div class="course-price">
-              <b>តម្លៃ៖</b> <span style="color:#10b981;">$20/ខែ</span> | <span style="color:#2563eb;">$30/3ខែ</span> | <span style="color:#f59e0b;">$50/1ឆ្នាំ</span> | <span style="color:#9333ea;">$75/Lifetime</span>
+              <b>តម្លៃ៖</b> <span style="color:#10b981;">$25/ខែ</span> | <span style="color:#2563eb;">$35/3ខែ</span> | <span style="color:#f59e0b;">$60/1ឆ្នាំ</span> | <span style="color:#9333ea;">$90/Lifetime</span>
             </div>
             <button class="btn-course" onclick="unlockPremiumCourse('Security')">🔒 ចូលរៀន (សម្រាប់អ្នកមានលេខកូដ)</button>
           </div>
@@ -4818,7 +4823,17 @@ if (window.firebase && firebase.auth) {
             </div>
             <button class="btn-course" onclick="unlockPremiumCourse('Cloud')">🔒 ចូលរៀន (សម្រាប់អ្នកមានលេខកូដ)</button>
           </div>
+          <div class="course-card premium locked" data-category="Fullstack">
+            <h3>🚀 Learning with Rotana Fullstack in 1 Month <span style="color:#f59e0b;font-size:0.9em;">Premium</span> <span style="color:#dc2626;">🔒</span></h3>
+            <p>រៀនបង្កើតគេហទំព័រពេញលេញ Frontend និង Backend ក្នុងរយៈពេល 1 ខែ</p>
+            <div class="course-price">
+              <b>តម្លៃ៖</b> <span style="color:#10b981;">$50/ខែ</span> | <span style="color:#2563eb;">$120/3ខែ</span> | <span style="color:#f59e0b;">$200/1ឆ្នាំ</span> | <span style="color:#9333ea;">$300/Lifetime</span>
+            </div>
+            <button class="btn-course" onclick="unlockPremiumCourse('Fullstack')">🔒 ចូលរៀន (សម្រាប់អ្នកមានលេខកូដ)</button>
+          </div>
+
           <!-- IT & Khmer Course Cards -->
+          
           <div class="course-card" data-category="Khmer">
             <h3>ភាសាខ្មែរ (Khmer Language)</h3>
             <p>មូលដ្ឋានភាសាខ្មែរ សម្រាប់កុមារ និងមនុស្សពេញវ័យ</p>
@@ -4869,58 +4884,151 @@ if (window.firebase && firebase.auth) {
             <p>សិក្សា SQL, MongoDB សម្រាប់គ្រប់គ្រងទិន្នន័យ</p>
             <button class="btn-course">Start Learning</button>
           </div>
-          <div class="course-card premium locked" data-category="Ai">
-            <h3>🤖 AI & Machine Learning <span style="color:#f59e0b;font-size:0.9em;">Premium</span> <span style="color:#dc2626;">🔒</span></h3>
-            <p>សិក្សាពី AI, ML និង Deep Learning</p>
-            <div class="course-price">
-              <b>តម្លៃ៖</b> <span style="color:#10b981;">$20/ខែ</span> | <span style="color:#2563eb;">$30/3ខែ</span> | <span style="color:#f59e0b;">$50/1ឆ្នាំ</span> | <span style="color:#9333ea;">$75/Lifetime</span>
-            </div>
-            <button class="btn-course" onclick="unlockPremiumCourse('Ai')">🔒 ចូលរៀន (សម្រាប់អ្នកមានលេខកូដ)</button>
-          </div>
-          <div class="course-card premium locked" data-category="Security">
-            <h3>🛡️ Ethical Hacking & Cyber Security <span style="color:#f59e0b;font-size:0.9em;">Premium</span> <span style="color:#dc2626;">🔒</span></h3>
-            <p>រៀនពី Ethical Hacking, Cyber Security, Penetration Testing</p>
-            <div class="course-price">
-              <b>តម្លៃ៖</b> <span style="color:#10b981;">$20/ខែ</span> | <span style="color:#2563eb;">$30/3ខែ</span> | <span style="color:#f59e0b;">$50/1ឆ្នាំ</span> | <span style="color:#9333ea;">$75/Lifetime</span>
-            </div>
-            <button class="btn-course" onclick="unlockPremiumCourse('Security')">🔒 ចូលរៀន (សម្រាប់អ្នកមានលេខកូដ)</button>
-          </div>
-          <div class="course-card premium locked" data-category="Cloud">
-            <h3>☁️ Cloud Computing <span style="color:#f59e0b;font-size:0.9em;">Premium</span> <span style="color:#dc2626;">🔒</span></h3>
-            <p>រៀនពី Cloud Computing, AWS, GCP, Azure</p>
-            <div class="course-price">
-              <b>តម្លៃ៖</b> <span style="color:#10b981;">$20/ខែ</span> | <span style="color:#2563eb;">$30/3ខែ</span> | <span style="color:#f59e0b;">$50/1ឆ្នាំ</span> | <span style="color:#9333ea;">$75/Lifetime</span>
-            </div>
-            <button class="btn-course" onclick="unlockPremiumCourse('Cloud')">🔒 ចូលរៀន (សម្រាប់អ្នកមានលេខកូដ)</button>
-          </div>
           <script>
-          // Passwords for each premium course (should be securely managed in production)
-          const premiumPasswords = {
-            'Ai': 'AI2026',
-            'Security': 'HACK2026',
-            'Cloud': 'CLOUD2026'
-          };
+          // Premium course key generation and verification using Firestore
+          async function unlockPremiumCourse(courseKey) {
+            if (!window.auth || !auth.currentUser) return alert('សូមចូលគណនីមុនពេលស្នើសុំលេខកូដ ឬបញ្ចូលលេខកូដ។');
+            const action = prompt('Type "REQUEST" to generate a key for this course, or type "ENTER" to input an existing key.');
+            if (!action) return;
+            if (action.trim().toLowerCase() === 'request' || action.trim().toLowerCase().startsWith('req')) {
+              await requestPremiumKey(courseKey);
+            } else {
+              await enterPremiumKey(courseKey);
+            }
+          }
 
-          function unlockPremiumCourse(courseKey) {
-            const input = prompt('សូមបញ្ចូលលេខកូដសម្ងាត់ (Password) ដើម្បីចូលរៀនវគ្គនេះ៖');
-            if (input && input === premiumPasswords[courseKey]) {
-              // Unlock UI for this course
+          // Create a premium key document in Firestore and encode it
+          async function requestPremiumKey(courseKey) {
+            try {
+              const user = auth.currentUser;
+              if (!user) return alert('សូមចូលគណនី មុនស្នើសុំលេខកូដ។');
+              const docRef = await addDoc(collection(db, 'premiumKeys'), {
+                course: courseKey,
+                createdBy: user.uid,
+                createdAt: serverTimestamp(),
+                used: false
+              });
+              // Use the generated doc ID as part of the encoded key (ensures it comes from Firestore)
+              const encoded = btoa(docRef.id + '|' + Date.now());
+              await updateDoc(doc(db, 'premiumKeys', docRef.id), { encoded });
+              // Show generated encoded key to user (they should copy/save it)
+              alert('លេខកូដបានបង្កើតសម្រេច:\n' + encoded + '\n\nសូមចម្លងលេខកូដនេះ និងចុច OK ដើម្បីបញ្ចូលលេខកូដនេះ និងចូលរៀន។');
+              // After user clicks OK, prompt to enter the key (user may paste it)
+              await enterPremiumKey(courseKey, encoded);
+            } catch (err) {
+              console.error('Error generating premium key:', err);
+              alert('មានបញ្ហាក្នុងការបង្កើតលេខកូដ។ សូមសាកល្បងម្តងទៀត។');
+            }
+          }
+
+          // Prompt user to enter an encoded key and verify against Firestore
+          async function enterPremiumKey(courseKey, prefill) {
+            try {
+              if (!auth.currentUser) return alert('សូមចូលគណនីមុនពេលបញ្ចូលលេខកូដ។');
+              const input = prefill || prompt('សូមបញ្ចូលលេខកូដ (Encoded Key)៖');
+              if (!input) return;
+              const q = query(collection(db, 'premiumKeys'), where('encoded', '==', input), where('course', '==', courseKey), where('used', '==', false));
+              const snap = await getDocs(q);
+              if (snap.empty) {
+                return alert('លេខកូដមិនត្រឹមត្រូវ ឬបានប្រើរួចហើយ។');
+              }
+              // Use the first matching key
+              const keyDoc = snap.docs[0];
+              // Mark key as used and assign to this user
+              await updateDoc(doc(db, 'premiumKeys', keyDoc.id), { used: true, usedBy: auth.currentUser.uid, usedAt: serverTimestamp() });
+              // Enroll user in the course
+              await setDoc(doc(db, 'enrollments', auth.currentUser.uid), { courses: arrayUnion(courseKey) }, { merge: true });
+              // Update UI: unlock card
               const card = document.querySelector('.course-card.premium.locked[data-category="' + courseKey + '"]');
               if (card) {
                 card.classList.remove('locked');
                 const btn = card.querySelector('.btn-course');
                 btn.textContent = '✅ ចូលរៀនបានរួច';
-                btn.disabled = true;
+                btn.disabled = false;
+                btn.onclick = () => openCoursePlayer(courseKey);
                 btn.style.background = '#10b981';
                 btn.style.color = '#fff';
-                // Optionally, show lessons or redirect to course page here
-                alert('បើកវគ្គសិក្សា ' + courseKey + ' បានជោគជ័យ!');
               }
-            } else {
-              alert('លេខកូដមិនត្រឹមត្រូវ!');
+              alert('សូមអបអរសាទរ! អ្នកបានចូលរៀនវគ្គ ' + courseKey + ' បានដោយជោគជ័យ។');
+              // Open the course player right away for AI course
+              if (courseKey === 'Ai') openCoursePlayer('Ai');
+            } catch (err) {
+              console.error('Error verifying premium key:', err);
+              alert('មានបញ្ហាក្នុងការត្រួតពិនិត្យលេខកូដ។ សូមពិនិត្យ និងសាកល្បងម្តងទៀត។');
             }
           }
+
+          // Simple YouTube-like course player modal (playlist)
+          function openCoursePlayer(courseKey) {
+            // Example AI course playlist (YouTube embed IDs)
+            const playlists = {
+              'Ai': [
+                { id: 'W3DjzZVw0kY', title: 'AI Intro & Concepts' },
+                { id: 'bMpc3x8s7mQ', title: 'Machine Learning Basics' },
+                { id: 'sz4slPFwEvs', title: '07 - Firebase Integration' }
+              ],
+              'Fullstack': [
+                { id: 'CjZ7DZPeKJA', title: 'Web Fundamentals - HTML & CSS' },
+                { id: 'W6NZfCO5SIw', title: 'JavaScript Essentials' },
+                { id: 'TlB_eWDSMt4', title: 'Frontend Frameworks - React' },
+                { id: 'pMmJvVZ-8gY', title: 'Node.js & Express Backend' },
+                { id: 'wi0EYnrHIj0', title: 'Databases & MongoDB' },
+                { id: 'SBvHYFWVqoo', title: 'Authentication & Security' },
+                { id: '9bZkp7q19f0', title: 'Deployment & DevOps Basics' },
+                { id: 'vQQf2lkUeQs', title: 'Project - Building a Full App' }
+              ]
+            };
+            const videos = playlists[courseKey] || [];
+            if (videos.length === 0) return alert('មិនមានវីដេអូសម្រាប់វគ្គនេះនៅឡើយទេ');
+            // Create modal
+            let modal = document.getElementById('aiCourseModal');
+            if (!modal) {
+              modal = document.createElement('div');
+              modal.id = 'aiCourseModal';
+              modal.style.position = 'fixed';
+              modal.style.inset = '0';
+              modal.style.zIndex = '99999';
+              modal.style.background = 'rgba(0,0,0,0.85)';
+              modal.style.display = 'flex';
+              modal.style.alignItems = 'center';
+              modal.style.justifyContent = 'center';
+              modal.innerHTML = `
+                <div style="background:#000;border-radius:12px;max-width:1100px;width:95%;display:flex;gap:14px;padding:12px;">
+                  <div style="flex:1;min-width:560px;">
+                    <div style="position:relative;padding-top:56.25%;background:#111;border-radius:8px;overflow:hidden;">
+                      <iframe id="aiVideoFrame" src="https://www.youtube.com/embed/${videos[0].id}?rel=0&autoplay=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;"></iframe>
+                    </div>
+                    <div style="margin-top:8px;color:#fff;font-weight:600;">${videos[0].title}</div>
+                  </div>
+                  <div style="width:320px;max-height:70vh;overflow:auto;padding:6px;">
+                    <button id="closeAiCourse" style="float:right;background:#ef4444;color:#fff;border:none;padding:6px 10px;border-radius:8px;cursor:pointer">Close</button>
+                    <div id="aiPlaylist" style="margin-top:28px;display:flex;flex-direction:column;gap:8px;"></div>
+                  </div>
+                </div>
+              `;
+              document.body.appendChild(modal);
+              document.getElementById('closeAiCourse').addEventListener('click', () => modal.remove());
+            }
+            // Populate playlist
+            const playlistDiv = document.getElementById('aiPlaylist');
+            playlistDiv.innerHTML = '';
+            videos.forEach(v => {
+              const item = document.createElement('div');
+              item.style.background = '#111';
+              item.style.padding = '8px';
+              item.style.borderRadius = '8px';
+              item.style.color = '#fff';
+              item.style.cursor = 'pointer';
+              item.textContent = v.title;
+              item.addEventListener('click', () => {
+                const frame = document.getElementById('aiVideoFrame');
+                if (frame) frame.src = `https://www.youtube.com/embed/${v.id}?rel=0&autoplay=1`;
+              });
+              playlistDiv.appendChild(item);
+            });
+          }
           </script>
+
           <div class="course-card" data-category="Career">
             <h3>Soft Skills & Job Prep (ខ្មែរ)</h3>
             <p>ជំនាញទន់ និងការរៀបចំសម្រាប់ការងារ</p>
@@ -5170,8 +5278,8 @@ if (window.firebase && firebase.auth) {
   import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.10/firebase-app.js";
   import { getAuth, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/9.6.10/firebase-auth.js";
   import {
-    getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp,
-    updateDoc, doc, arrayUnion, arrayRemove, setDoc, getDoc
+    getFirestore, collection, addDoc, query, orderBy, where, onSnapshot, serverTimestamp,
+    updateDoc, doc, arrayUnion, arrayRemove, setDoc, getDoc, getDocs
   } from "https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore.js";
 
   // ---------- config ----------
@@ -5416,6 +5524,7 @@ if (window.firebase && firebase.auth) {
   let studyStartTime = Date.now();
   let studyTimeInterval = null;
   let milestonesShown = new Set(); // Track which milestones have been shown
+  let accumulatedMinutes = 0; // User's accumulated time from Firebase
   
   function startStudyTimeTracking(user) {
     if (!user) return;
@@ -5423,29 +5532,39 @@ if (window.firebase && firebase.auth) {
     studyStartTime = Date.now();
     milestonesShown.clear(); // Reset milestones for new session
     
+    // Load accumulated time from Firebase first
+    loadUserAccumulatedTime(user);
+    
     // Update current user time display every minute
     if (studyTimeInterval) clearInterval(studyTimeInterval);
     studyTimeInterval = setInterval(() => {
       const elapsedMinutes = Math.floor((Date.now() - studyStartTime) / 60000);
+      const totalMinutes = accumulatedMinutes + elapsedMinutes;
       const currentUserTimeEl = document.getElementById('currentUserTime');
       if (currentUserTimeEl) {
-        if (elapsedMinutes < 60) {
-          currentUserTimeEl.textContent = `${elapsedMinutes} នាទី`;
+        if (totalMinutes < 60) {
+          currentUserTimeEl.textContent = `${totalMinutes} នាទី`;
         } else {
-          const hours = Math.floor(elapsedMinutes / 60);
-          const mins = elapsedMinutes % 60;
+          const hours = Math.floor(totalMinutes / 60);
+          const mins = totalMinutes % 60;
           currentUserTimeEl.textContent = `${hours} ម៉ោង ${mins} នាទី`;
         }
       }
       
       // Check for milestones and show congratulations
-      checkStudyMilestones(elapsedMinutes);
+      checkStudyMilestones(totalMinutes);
     }, 60000); // Update every minute
     
     // Initial display
     const currentUserTimeEl = document.getElementById('currentUserTime');
     if (currentUserTimeEl) {
-      currentUserTimeEl.textContent = '0 នាទី';
+      if (accumulatedMinutes < 60) {
+        currentUserTimeEl.textContent = `${accumulatedMinutes} នាទី`;
+      } else {
+        const hours = Math.floor(accumulatedMinutes / 60);
+        const mins = accumulatedMinutes % 60;
+        currentUserTimeEl.textContent = `${hours} ម៉ោង ${mins} នាទី`;
+      }
     }
     
     // Load and display real-time leaderboard
@@ -5456,6 +5575,28 @@ if (window.firebase && firebase.auth) {
     
     // Also save on page unload
     window.addEventListener('beforeunload', () => saveStudyTime(user));
+  }
+  
+  // Load user's accumulated study time from Firebase
+  async function loadUserAccumulatedTime(user) {
+    if (!user) return;
+    
+    try {
+      const weekStart = getWeekStart();
+      const userTimeDocRef = doc(db, 'weeklyStudyTime', `${user.uid}_${weekStart}`);
+      const userDoc = await getDoc(userTimeDocRef);
+      
+      if (userDoc.exists()) {
+        accumulatedMinutes = userDoc.data().minutes || 0;
+        console.log(`✅ Loaded ${accumulatedMinutes} minutes for user`);
+      } else {
+        accumulatedMinutes = 0;
+        console.log('✅ No previous study time found, starting from 0');
+      }
+    } catch (err) {
+      console.error('❌ Error loading accumulated time:', err);
+      accumulatedMinutes = 0;
+    }
   }
   
   // 🎉 Check and show study time milestones
@@ -5471,6 +5612,10 @@ if (window.firebase && firebase.auth) {
       if (minutes >= milestone.minutes && !milestonesShown.has(milestone.minutes)) {
         milestonesShown.add(milestone.minutes);
         showCongratulationModal(milestone.message, milestone.emoji);
+        // Save milestone achievement to notifications in Firebase
+        if (auth.currentUser) {
+          saveNotificationToFirebase(auth.currentUser, `✨ អបអរសាទរ! អ្នកបានរៀនអស់ ${milestone.minutes} នាទីហើយ!`);
+        }
       }
     });
   }
@@ -5595,10 +5740,79 @@ if (window.firebase && firebase.auth) {
       
       console.log(`✅ Saved ${elapsedMinutes} minutes for ${user.displayName || user.email}`);
       
+      // Reload accumulated time after save
+      await loadUserAccumulatedTime(user);
+      
       // Reset tracking after successful save
       studyStartTime = Date.now();
     } catch (err) {
       console.error('❌ Error saving study time:', err);
+    }
+  }
+  
+  // 📢 Save notification to Firebase
+  async function saveNotificationToFirebase(user, message) {
+    if (!user) return;
+    
+    try {
+      await addDoc(collection(db, 'notifications'), {
+        userId: user.uid,
+        message: message,
+        displayName: user.displayName || (user.email || '').split('@')[0],
+        timestamp: serverTimestamp(),
+        read: false
+      });
+      console.log('✅ Notification saved to Firebase');
+    } catch (err) {
+      console.error('❌ Error saving notification:', err);
+    }
+  }
+  
+  // 📬 Load real-time notifications from Firebase
+  function loadRealtimeNotifications(user) {
+    if (!user) return;
+    
+    const notifList = document.getElementById('notifList');
+    if (!notifList) return;
+    
+    try {
+      // Query notifications for the current user, ordered by most recent
+      const q = query(
+        collection(db, 'notifications'),
+        where('userId', '==', user.uid),
+        orderBy('timestamp', 'desc')
+      );
+      
+      // Real-time listener for notifications
+      onSnapshot(q, (snapshot) => {
+        notifList.innerHTML = '';
+        
+        snapshot.forEach((doc) => {
+          const notif = doc.data();
+          const li = document.createElement('li');
+          li.style.padding = '10px';
+          li.style.borderBottom = '1px solid #333';
+          li.style.fontSize = '0.9em';
+          li.style.cursor = 'pointer';
+          li.textContent = notif.message || 'អ្វីដែលមិនស្គាល់';
+          
+          // Mark as read on click
+          li.addEventListener('click', () => {
+            updateDoc(doc.ref, { read: true });
+          });
+          
+          notifList.appendChild(li);
+        });
+        
+        // Update notification count
+        const notifCount = document.getElementById('notifCount');
+        if (notifCount) {
+          const unreadCount = snapshot.docs.filter(doc => !doc.data().read).length;
+          notifCount.textContent = unreadCount > 0 ? unreadCount : '0';
+        }
+      });
+    } catch (err) {
+      console.error('❌ Error loading notifications:', err);
     }
   }
   
@@ -5641,42 +5855,41 @@ if (window.firebase && firebase.auth) {
         // Take top 10
         let top10 = currentWeekData.slice(0, 10);
 
-        // Prepare default Top-1 to Top-4 (site owners) so they can be shown even when there is no data
+        // Prepare default Top-1 to Top-5 (site owners) so they can be shown even when there is no data
+        // Default minutes assigned from 5 (Top 1) down to 1 (Top 5)
         const defaultOwners = [
           {
             userId: 'rotana-nob',
             displayName: 'Rotana NOB',
-            minutes: 38 * 60,
+            minutes: 5,
             avatar: 'assets/css/fonts/myPic.jpg'
           },
           {
             userId: 'chan-tola',
             displayName: 'Chan Tola',
-            minutes: 25 * 63,
+            minutes: 4,
             avatar: 'assets/css/fonts/tolaPic.jpg'
           },
           {
             userId: 'nhem-dalin',
             displayName: 'Nhem Dalin',
-            minutes: 23 * 49,
+            minutes: 3,
             avatar: 'assets/css/fonts/linPic.jpg'
           },
           {
             userId: 'nob-phearom',
             displayName: 'NOB Phearom',
-            minutes: 19 * 58,
+            minutes: 2,
             avatar: 'assets/css/fonts/Phearom.jpg'
           }
         ];
 
-        // If the logged-in user is one of the owners, use their real data if available
-        defaultOwners.forEach((owner, idx) => {
-          if (auth.currentUser && (auth.currentUser.uid === owner.userId || (auth.currentUser.displayName && auth.currentUser.displayName.toLowerCase().includes(owner.displayName.toLowerCase())))) {
-            const realOwner = currentWeekData.find(u => u && (u.userId === owner.userId || (u.displayName && u.displayName.toLowerCase().includes(owner.displayName.toLowerCase()))));
-            if (realOwner) {
-              owner.minutes = realOwner.minutes;
-              owner.avatar = auth.currentUser.photoURL || owner.avatar;
-            }
+        // Update defaults with real data from Firebase if available
+        defaultOwners.forEach((owner) => {
+          const realData = currentWeekData.find(u => u && u.userId === owner.userId);
+          if (realData) {
+            owner.minutes = realData.minutes || 0;
+            owner.avatar = realData.avatar || owner.avatar;
           }
         });
 
@@ -5718,15 +5931,15 @@ if (window.firebase && firebase.auth) {
           }
         }
 
-        // Cache the last successful Top 10 to localStorage (fallback if permissions fail later)
-        try {
-          localStorage.setItem('leaderboardCache', JSON.stringify(top10));
-        } catch (e) { /* ignore storage errors */ }
-
         // Always ensure Top 1-4 are the owners in order, removing any duplicates from the data
         const ownerIds = defaultOwners.map(o => o.userId);
         top10 = top10.filter(u => u && !ownerIds.includes(u.userId));
         top10 = [...defaultOwners, ...top10].slice(0, 10);
+
+        // Cache the last successful Top 10 to localStorage (fallback if permissions fail later)
+        try {
+          localStorage.setItem('leaderboardCache', JSON.stringify(top10));
+        } catch (e) { /* ignore storage errors */ }
 
         // Render Top 10 users with real data
         if (top10.length === 0) {
@@ -5959,6 +6172,138 @@ if (window.firebase && firebase.auth) {
   // alert('🚪អ្នកបានចាកចេញហើយ ត្រូវ login​ មុនប្រើប្រាស់ម្ដងទៀត')
     window.location.href = "/login";
   });
+
+  // Chatbot Premium - Check if user is in Top 10 Leaderboard
+  const chatbotPremiumBtn = document.getElementById('chatbotPremiumBtn');
+  if (chatbotPremiumBtn) {
+    chatbotPremiumBtn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      
+      if (!auth.currentUser) {
+        alert('សូមចូលប្រើប្រាស់ មុនដូច្នេះបង្អស់');
+        return;
+      }
+      
+      try {
+        // Check if user is in Top 10
+        const isInTop10 = await checkIfUserInTop10(auth.currentUser.uid);
+        
+        if (isInTop10) {
+          // User is in Top 10, allow access
+          window.open('/chatbot', '_blank');
+        } else {
+          // Show modal that user is not in Top 10
+          showNotInTop10Modal();
+        }
+      } catch (err) {
+        console.error('❌ Error checking top10 status:', err);
+        alert('មានបញ្ហាក្នុងការពិនិត្យលក្ខណៈលក្ខ្ខខ័ណ្ឌ។ សូមព្យាយាមម្ដងទៀត។');
+      }
+    });
+  }
+
+  // Check if user is in Top 10 Leaderboard
+  async function checkIfUserInTop10(userId) {
+    try {
+      const weekStart = getWeekStart();
+      
+      // Query the leaderboard for current week
+      const q = query(
+        collection(db, 'weeklyStudyTime'),
+        where('weekStart', '==', weekStart),
+        orderBy('minutes', 'desc')
+      );
+      
+      const snapshot = await getDocs(q);
+      let top10Users = [];
+      snapshot.forEach((doc) => {
+        top10Users.push(doc.data().userId);
+      });
+      
+      // Take only top 10
+      top10Users = top10Users.slice(0, 10);
+      
+      // Check if current user is in top 10
+      return top10Users.includes(userId);
+    } catch (err) {
+      console.error('❌ Error fetching top10 data:', err);
+      return false;
+    }
+  }
+
+  // Show modal when user is not in Top 10
+  function showNotInTop10Modal() {
+    const modal = document.createElement('div');
+    modal.id = 'notInTop10Modal';
+    modal.style.cssText = `
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    `;
+    
+    modal.innerHTML = `
+      <div style="
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        padding: 48px;
+        border-radius: 24px;
+        max-width: 520px;
+        width: 90%;
+        text-align: center;
+        box-shadow: 0 25px 70px rgba(0,0,0,0.6);
+        border: 3px solid #fff5;
+        animation: scaleIn 0.4s ease;
+        position: relative;
+      ">
+        <div style="font-size: 80px; margin-bottom: 20px; animation: bounce 1s infinite;">🔒</div>
+        <h2 style="color: white; font-size: 32px; margin: 0 0 20px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+          ឈប់! មិនបានផ្ដល់ឱ្យ
+        </h2>
+        <p style="color: white; font-size: 18px; line-height: 1.7; margin: 0 0 30px 0;">
+          💎 Chatbot Premium គឺសម្រាប់តែ <strong>Top 10 អ្នករៀននៃសប្ដាហ៍នេះ</strong> ដែលមាន Blue Verify ✅
+        </p>
+        <p style="color: #fef3c7; font-size: 16px; line-height: 1.6; margin: 0 0 40px 0;">
+          🎯 សូមចូលរៀន ឥឡូវនេះដើម្បីឃើញថាតើអ្នកក្រាប់ក្នុង Top 10 មែនឬទេ!
+        </p>
+        <div style="display: flex; gap: 12px; justify-content: center;">
+          <button onclick="document.getElementById('notInTop10Modal').remove()" style="
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #000;
+            border: none;
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(245, 158, 11, 0.4);
+            transition: all 0.3s;
+          " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 20px rgba(245, 158, 11, 0.6)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(245, 158, 11, 0.4)';">
+            ✅ ស្វាគមន៍
+          </button>
+          <button onclick="window.location.href='/dashboard'; document.getElementById('notInTop10Modal').remove()" style="
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: #fff;
+            border: none;
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+            transition: all 0.3s;
+          " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 20px rgba(59, 130, 246, 0.6)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 15px rgba(59, 130, 246, 0.4)';">
+            📚 ចូលរៀន
+          </button>
+        </div>
+      </div>
+    `;
+    
+    document.body.appendChild(modal);
+  }
 
   // Helper format time
   function formatTimestamp(ts) {
@@ -6726,23 +7071,10 @@ postsArray.forEach(post => {
       notifCount.textContent = notifList.children.length;
     }
 
-    // testing auto notif
-            setTimeout(() => addNotification("Alert🔔: បច្ចប្បន្នមានអ្នកបានចុះឈ្មោះសរុបចំនួន ២១៦៤ គណនី!🧑‍🎓"), 2000);
-
-        setTimeout(() => addNotification("Alert🔔:សប្ដាហ៏នេះមានរៀនថ្មីត្រូវបានបន្លែមចំនួន២៨ វិឌីអូ"), 180000);
-            setTimeout(() => addNotification("Alert🔔: ថ្ងៃនេះមាន User ថ្មីកំពុងចូលប្រើប្រាស់បន្លែមចំនួន ៥៣ គណនី!🧑‍🎓"), 4000);
-                        setTimeout(() => addNotification("Alert🔔: អម្បាញ់មិញមានការចុះឈ្មោះថ្មីបន្លែមចំនួន ៦ គណនី!🧑‍🎓"), 20000);
-                                                setTimeout(() => addNotification("Alert🔔: អម្បាញ់មិញមានការចុះឈ្មោះថ្មីបន្លែមចំនួន ៧ គណនី!🧑‍🎓"), 22000);
-                        setTimeout(() => addNotification("Alert🔔: អម្បាញ់មិញមានការចុះឈ្មោះថ្មីបន្លែមចំនួន ៤ គណនី!🧑‍🎓"), 26000);
-                                                setTimeout(() => addNotification("Alert🔔: អម្បាញ់មិញមានការចុះឈ្មោះថ្មីបន្លែមចំនួន ១ គណនី!🧑‍🎓"), 28000);
-
-                        setTimeout(() => addNotification("Alert🔔: អម្បាញ់មិញមានការចុះឈ្មោះថ្មីបន្លែមចំនួន ២ គណនី!🧑‍🎓"), 30000);
-
-                        setTimeout(() => addNotification("Alert🔔: សរុប ៣ ម៉ោងមុននេះមានការចុះឈ្មោះថ្មីបន្លែមចំនួន 23 គណនី!🧑‍🎓"), 40000);
-                                                setTimeout(() => addNotification("Alert🔔: ឥលូវនេះអ្នកបានចំណាយពេលរៀនអស់រយះពេល ១០នាទី ហើយ! សូមអរគុណ📖🙏"), 600000);
-                                                setTimeout(() => addNotification("Alert🔔: ឥលូវនេះអ្នកបានចំណាយពេលរៀនអស់រយះពេល ៣០នាទី ហើយ! សូមអរគុណ📖🙏"), 18000000);
-                                                                                                setTimeout(() => addNotification("Alert🔔: ឥលូវនេះអ្នកបានចំណាយពេលរៀនអស់រយះពេល ១ ម៉ោង ហើយ! សូមអរគុណ📖🙏"), 36000000);
-                                                                                                                                                  setTimeout(() => addNotification("Alert🔔: ឥលូវនេះអ្នកបានចំណាយពេលរៀនលើសចំនួន​ ១ ម៉ោងហើយ! សូមអរគុណ📖🙏"), 36010000);
+    // Load real notifications from Firebase
+    if (auth.currentUser) {
+      loadRealtimeNotifications(auth.currentUser);
+    }
 
 
 
