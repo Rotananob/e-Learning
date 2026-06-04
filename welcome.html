@@ -8,14 +8,14 @@
   <link rel="icon" type="image/png" href="assets/css/fonts/images/logo.png">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Angkor&family=Noto+Sans+Khmer:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Angkor&family=Noto+Sans+Khmer:wght@400;700&family=Dongrek&display=swap" rel="stylesheet">
   <style>
     * { transition: background-color 0.5s ease, color 0.5s ease; }
     body {
       margin: 0;
-      font-family: 'Angkor', 'Noto Sans Khmer', sans-serif;
-      background: linear-gradient(135deg, #f9fafb 0%, #e0e7ef 100%);
-      color: #1f2937;
+      font-family: 'Dongrek', 'Noto Sans Khmer', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+      color: #2c3e50;
       min-height: 100vh;
     }
     .topbar {
@@ -23,23 +23,22 @@
       justify-content: space-between;
       align-items: center;
       padding: 18px 32px;
-      background: linear-gradient(90deg, #0f172a 60%, #1e293b 100%);
-      color: white;
-      box-shadow: 0 4px 18px rgba(0,0,0,0.13);
-      border-bottom-left-radius: 18px;
-      border-bottom-right-radius: 18px;
+      background: linear-gradient(90deg, #1a472a 0%, #1f5c3d 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border-bottom-left-radius: 0px;
+      border-bottom-right-radius: 0px;
     }
     .topbar h2 {
       font-size: 26px;
-      background: linear-gradient(90deg, #06b6d4, #9333ea);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #ffffff;
       display: flex;
       align-items: center;
       gap: 10px;
+      font-weight: bold;
     }
-    .topbar h2 .fa-graduation-cap { color: #facc15; font-size: 1.3em; }
-    .topbar h2 .fa-book { color: #38bdf8; font-size: 1.1em; }
+    .topbar h2 .fa-graduation-cap { color: #fbbf24; font-size: 1.3em; }
+    .topbar h2 .fa-book { color: #ffffff; font-size: 1.1em; }
     #darkModeBtn {
       padding: 10px 22px;
       font-size: 18px;
@@ -47,76 +46,76 @@
       border: none;
       border-radius: 8px;
       cursor: pointer;
-      background: linear-gradient(135deg, #06b6d4, #3b82f6);
+      background: linear-gradient(135deg, #1a472a, #1f5c3d);
       color: white;
-      box-shadow: 0 4px 12px rgba(59,130,246,0.18);
+      box-shadow: 0 4px 12px rgba(26, 71, 42, 0.2);
       transition: background 0.2s, transform 0.2s;
     }
     #darkModeBtn:hover {
       transform: scale(1.08);
-      background: linear-gradient(135deg, #9333ea, #06b6d4);
+      background: linear-gradient(135deg, #1f5c3d, #2d7c4e);
     }
     .welcome-section {
       padding: 70px 20px 40px 20px;
-      background: linear-gradient(120deg, #f1f5f9 60%, #e0e7ef 100%);
+      background: linear-gradient(135deg, #f0f9f4 0%, #e8f5f0 100%);
       min-height: 70vh;
     }
     .welcome-box {
       background: rgba(255,255,255,0.98);
       padding: 48px 32px 36px 32px;
-      border-radius: 18px;
+      border-radius: 16px;
       text-align: center;
-      box-shadow: 0 8px 32px rgba(37,99,235,0.08), 0 1.5px 8px rgba(0,0,0,0.04);
+      box-shadow: 0 4px 16px rgba(26, 71, 42, 0.1);
       max-width: 540px;
       margin: 40px auto 0;
       position: relative;
       overflow: hidden;
+      border: 1px solid rgba(26, 71, 42, 0.05);
     }
     .welcome-box::before {
       content: '';
       position: absolute;
       top: -60px; left: -60px;
       width: 180px; height: 180px;
-      background: radial-gradient(circle, #38bdf8 0%, transparent 80%);
-      opacity: 0.13;
+      background: radial-gradient(circle, #1a472a 0%, transparent 80%);
+      opacity: 0.04;
       z-index: 0;
     }
     .welcome-box h1 {
       font-size: 32px;
       margin-bottom: 15px;
-      background: linear-gradient(90deg, #facc15, #38bdf8, #9333ea);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #1f5c3d;
       position: relative;
       z-index: 1;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
+      font-weight: 700;
     }
-    .welcome-box h4 { font-size: 16px; margin-bottom: 20px; color: #4b5563; position: relative; z-index: 1; }
+    .welcome-box h4 { font-size: 16px; margin-bottom: 20px; color: #4b6b5a; position: relative; z-index: 1; }
     .avatar-section { margin-bottom: 20px; position: relative; z-index: 1; }
     .btn-group .btn {
       display: inline-block;
       margin: 8px;
       padding: 12px 22px;
-      border-radius: 10px;
+      border-radius: 8px;
       font-weight: bold;
       text-decoration: none;
       font-size: 1.08rem;
-      box-shadow: 0 2px 8px #38bdf822;
+      box-shadow: 0 3px 10px rgba(26, 71, 42, 0.15);
       transition: background 0.2s, transform 0.2s;
     }
     .btn {
-      background: linear-gradient(135deg, #06b6d4, #3b82f6);
+      background: linear-gradient(135deg, #1a472a, #1f5c3d);
       color: white;
     }
     .btn:hover {
       transform: scale(1.05);
-      background: linear-gradient(135deg, #9333ea, #06b6d4);
+      background: linear-gradient(135deg, #1f5c3d, #2d7c4e);
     }
     .btn.danger { background: #dc2626; color: white; }
-    footer { margin-top: 20px; font-size: 13px; color: #6b7280; position: relative; z-index: 1; }
+    footer { margin-top: 20px; font-size: 13px; color: #7f8c8d; position: relative; z-index: 1; }
     .features {
       max-width: 1200px;
       margin: 0 auto;
@@ -125,9 +124,7 @@
     }
     .features h2 {
       font-size: 28px; margin-bottom: 25px;
-      background: linear-gradient(90deg, #3b82f6, #06b6d4, #9333ea);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #2c3e50;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -142,7 +139,7 @@
       background: white;
       border-radius: 12px;
       padding: 28px 18px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
       transition: transform 0.3s, background 0.3s, color 0.3s;
       font-size: 17px;
       font-weight: bold;
@@ -150,12 +147,16 @@
       align-items: center;
       gap: 12px;
       justify-content: center;
+      color: #2c3e50;
+      border: 2px solid #ecf0f1;
     }
-    .features .card i { font-size: 1.5em; margin-right: 8px; }
+    .features .card i { font-size: 1.8em; margin-right: 8px; color: #3498db; }
     .features .card:hover {
-      transform: translateY(-8px) scale(1.03);
-      background: linear-gradient(135deg, #06b6d4, #9333ea);
+      transform: translateY(-6px) scale(1.02);
+      background: linear-gradient(135deg, #3498db, #2980b9);
       color: white;
+      border-color: #3498db;
+      box-shadow: 0 8px 20px rgba(52,149,211,0.2);
     }
     @media (max-width: 700px) {
       .welcome-box { padding: 24px 6vw 18px 6vw; }
@@ -163,13 +164,13 @@
       .topbar { padding: 12px 8px; }
     }
     /* Dark mode */
-    body.dark { background: #0f172a; color: #f8fafc; }
-    body.dark .topbar { background: linear-gradient(90deg, #1e293b, #334155); }
-    body.dark .welcome-box { background: rgba(30,41,59,0.98); color: #f1f5f9; }
-    body.dark .welcome-box h4 { color: #cbd5e1; }
-    body.dark footer { color: #94a3b8; }
-    body.dark .features .card { background: #1e293b; color: #e2e8f0; }
-    body.dark .features .card:hover { background: linear-gradient(135deg, #9333ea, #06b6d4); color: white; }
+    body.dark { background: #1a252f; color: #ecf0f1; }
+    body.dark .topbar { background: linear-gradient(90deg, #2c3e50, #34495e); }
+    body.dark .welcome-box { background: rgba(40,50,60,0.98); color: #ecf0f1; }
+    body.dark .welcome-box h4 { color: #bdc3c7; }
+    body.dark footer { color: #95a5a6; }
+    body.dark .features .card { background: #2c3e50; color: #ecf0f1; border-color: #34495e; }
+    body.dark .features .card:hover { background: linear-gradient(135deg, #2980b9, #8e44ad); color: white; }
   </style>
 </head>
 <body>
