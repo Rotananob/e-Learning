@@ -56,6 +56,14 @@ node_modules/
 # Optional REPL history
 .node_repl_history
 
+# Shell history files
+.bash_history
+.zsh_history
+.history
+.histfile
+.histfiles
+*_history
+
 # Output of 'npm pack'
 *.tgz
 
