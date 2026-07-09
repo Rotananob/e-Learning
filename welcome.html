@@ -32,13 +32,9 @@
     .topbar h2 {
       font-size: 26px;
       color: #ffffff;
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      margin: 0;
       font-weight: bold;
     }
-    .topbar h2 .fa-graduation-cap { color: #fbbf24; font-size: 1.3em; }
-    .topbar h2 .fa-book { color: #ffffff; font-size: 1.1em; }
     #darkModeBtn {
       padding: 10px 22px;
       font-size: 18px;
@@ -87,10 +83,6 @@
       color: #1f5c3d;
       position: relative;
       z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
       font-weight: 700;
     }
     .welcome-box h4 { font-size: 16px; margin-bottom: 20px; color: #4b6b5a; position: relative; z-index: 1; }
@@ -138,19 +130,17 @@
     .features .card {
       background: white;
       border-radius: 12px;
-      padding: 28px 18px;
+      padding: 24px 18px;
       box-shadow: 0 4px 12px rgba(0,0,0,0.08);
       transition: transform 0.3s, background 0.3s, color 0.3s;
       font-size: 17px;
       font-weight: bold;
       display: flex;
       align-items: center;
-      gap: 12px;
       justify-content: center;
       color: #2c3e50;
       border: 2px solid #ecf0f1;
     }
-    .features .card i { font-size: 1.8em; margin-right: 8px; color: #3498db; }
     .features .card:hover {
       transform: translateY(-6px) scale(1.02);
       background: linear-gradient(135deg, #3498db, #2980b9);
@@ -177,10 +167,10 @@
   <!-- kbal header--> 
   <header class="topbar">
     <div class="topbar-left">
-      <h2><i class="fa fa-graduation-cap"></i> Rotana <br> E-learning <i class="fa fa-book"></i></h2>
+      <h2>Rotana E-learning</h2>
     </div>
     <div class="topbar-right">
-      <button id="darkModeBtn"><i class="fa fa-moon"></i> Dark Mode</button>
+      <button id="darkModeBtn">Dark Mode</button>
     </div>
   </header>
 
@@ -188,8 +178,8 @@
   <section class="welcome-section">
     <div class="welcome-box">
       <img src="assets/css/fonts/images/logo.png" alt="Rotana E-learning Logo" style="height:80px;width:80px;border-radius:18px;box-shadow:0 2px 12px #38bdf833;margin-bottom:18px;background:#fff;object-fit:cover;">
-      <h1><i class="fa fa-hand-peace"></i> សូមស្វាគមន៍ <span id="userDisplay"></span> <i class="fa fa-champagne-glasses"></i></h1>
-      <h4><b><i class="fa fa-image"></i> ដាក់រូបអ្នកនៅកន្លែង Choose file</b></h4>
+      <h1>សូមស្វាគមន៍ <span id="userDisplay"></span></h1>
+      <h4><b>ដាក់រូបអ្នកនៅកន្លែង Choose file</b></h4>
 
       <div class="avatar-section">
         <img id="avatarPreview" src="assets/img/default-avatar.png"
@@ -199,9 +189,9 @@
       </div>
 
       <div class="btn-group">
-        <a href="/dashboard" class="btn"><i class="fa fa-book-open"></i> ចាប់ផ្តើមចូលរៀន</a>
-        <a href="/profile-sitting" class="btn"><i class="fa fa-user-gear"></i> ធ្វើប្រវត្តិរូបឲហើយដែរឬទេ?</a>
-        <button id="logoutBtn" class="btn danger"><i class="fa fa-sign-out-alt"></i> ចាកចេញ</button>
+        <a href="/dashboard" class="btn">ចាប់ផ្តើមចូលរៀន</a>
+        <a href="/profile-sitting" class="btn">ធ្វើប្រវត្តិរូបឲហើយដែរឬទេ?</a>
+        <button id="logoutBtn" class="btn danger">ចាកចេញ</button>
       </div>
 
       <footer>
@@ -213,17 +203,17 @@
     </div>
 
     <section class="features">
-      <h2><i class="fa fa-sparkles"></i> អ្វីដែលអ្នកនឹងទទួលបានពេលរៀន <i class="fa fa-thumbs-up"></i></h2>
+      <h2>អ្វីដែលអ្នកនឹងទទួលបានពេលរៀន</h2>
       <div class="grid">
-        <div class="card"><i class="fa fa-chalkboard-teacher"></i> អ្នកបង្រៀនមានបទពិសោធន៍</div>
-        <div class="card"><i class="fa fa-video"></i> វីដេអូរាប់ពាន់សម្រាប់រៀន</div>
-        <div class="card"><i class="fa fa-laptop-code"></i> ចេះបង្កើត Website និង App</div>
-        <div class="card"><i class="fa fa-pen-nib"></i> មេរៀនខ្មែរ + អង់គ្លេស</div>
-        <div class="card"><i class="fa fa-globe-asia"></i> រៀនបានគ្រប់ទីកន្លែង</div>
-        <div class="card"><i class="fa fa-school"></i><i class="fa fa-cogs"></i> ដោះស្រាយបញ្ហាក្នុងសាលា</div>
-        <div class="card"><i class="fa fa-chart-line"></i> បង្កើនចំណេះដឹង</div>
-        <div class="card"><i class="fa fa-toolbox"></i> ចាប់ផ្ដើម Freelancer</div>
-        <div class="card"><i class="fa fa-book"></i> មេរៀនចែងជាកញ្ជប់ៗ</div>
+        <div class="card">អ្នកបង្រៀនមានបទពិសោធន៍</div>
+        <div class="card">វីដេអូរាប់ពាន់សម្រាប់រៀន</div>
+        <div class="card">ចេះបង្កើត Website និង App</div>
+        <div class="card">មេរៀនខ្មែរ + អង់គ្លេស</div>
+        <div class="card">រៀនបានគ្រប់ទីកន្លែង</div>
+        <div class="card">ដោះស្រាយបញ្ហាក្នុងសាលា</div>
+        <div class="card">បង្កើនចំណេះដឹង</div>
+        <div class="card">ចាប់ផ្ដើម Freelancer</div>
+        <div class="card">មេរៀនចែងជាកញ្ជប់ៗ</div>
       </div>
     </section>
   </section>
@@ -261,7 +251,7 @@
     // kleng Logout
     logoutBtn.addEventListener("click", async () => {
       await signOut(auth);
-      alert('🚪អ្នកបានចាកចេញហើយ សុំ Login សារថ្មីមុនប្រើប្រាស់!🔳')
+      alert('អ្នកបានចាកចេញហើយ សុំ Login សារថ្មីមុនប្រើប្រាស់!')
       window.location.href="login";
     });
 
@@ -270,7 +260,7 @@
     darkModeBtn.addEventListener("click", () => {
       document.body.classList.toggle("dark");
       darkModeBtn.textContent =
-        document.body.classList.contains("dark") ? "☀️ Light Mode" : "🌙 Dark Mode";
+        document.body.classList.contains("dark") ? "Light Mode" : "Dark Mode";
     });
 
     // AvatarUploadPreview(local only)
@@ -344,7 +334,7 @@
         alertDiv.style.gap = '8px';
       }
       alertDiv.innerHTML = `
-        <span style="font-size:1.1em"><i class='fa fa-cookie-bite'></i> វេបសាយនេះប្រើ Cookies ដើម្បីធានាបាននូវបទពិសោធន៍ប្រើប្រាស់ល្អបំផុត និងរក្សាទុកព័ត៌មានមួយចំនួនដើម្បីធ្វើឲ្យសេវាកម្មរបស់យើងប្រសើរឡើង និង បម្រើអ្នកឲ្យបានត្រឹមត្រូវ។ សូមអាន <a href="/privacy" style="color:#ffe066;text-decoration:underline;" target="_blank">គោលការណ៍ឯកជនភាព</a> របស់យើងសម្រាប់ព័ត៌មានបន្ថែម។</span>
+        <span style="font-size:1.1em">វេបសាយនេះប្រើ Cookies ដើម្បីធានាបាននូវបទពិសោធន៍ប្រើប្រាស់ល្អបំផុត និងរក្សាទុកព័ត៌មានមួយចំនួនដើម្បីធ្វើឲ្យសេវាកម្មរបស់យើងប្រសើរឡើង និង បម្រើអ្នកឲ្យបានត្រឹមត្រូវ។ សូមអាន <a href="/privacy" style="color:#ffe066;text-decoration:underline;" target="_blank">គោលការណ៍ឯកជនភាព</a> របស់យើងសម្រាប់ព័ត៌មានបន្ថែម។</span>
         <button id="cookieAccept" style="background:#22c55e;color:#fff;border:none;padding:7px 14px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:1em;">យល់ព្រម</button>
         <button id="cookieReject" style="background:#ef4444;color:#fff;border:none;padding:7px 14px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:1em;">បដិសេធ</button>
       `;

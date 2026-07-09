@@ -857,6 +857,48 @@ function initializeSearch() {
 
   // 📝 Exam Questions System
   const examQuestions = {};
+  
+  // Category-specific question pools (fallback before defaults)
+  const examQuestionsByCategory = {
+    "frontend": [
+      { q: "តើ HTML តំណាងឱ្យអ្វី?", options: ["HyperText Markup Language", "HighText Machine Language", "Hyperlink Text Markup Language", "None of the above"], correct: 0 },
+      { q: "CSS ប្រើសម្រាប់អ្វី?", options: ["កំណត់រចនាសម្ព័ន្ធវិបសាយ", "រចនារូបរាងវិបសាយ", "គ្រប់គ្រងទិន្នន័យ", "បង្កើត Server"], correct: 1 },
+      { q: "JavaScript អាចធ្វើអ្វីបានខ្លះ?", options: ["បង្កើតភាពអន្តរកម្ម (Interactivity)", "កំណត់ពណ៌អក្សរតែប៉ុណ្ណោះ", "បង្កើត Database", "មិនអាចធ្វើអ្វីបានទេ"], correct: 0 },
+      { q: "តើមួយណាជា Framework របស់ JavaScript?", options: ["React", "Laravel", "Django", "Flask"], correct: 0 },
+      { q: "តើ Tag មួយណាប្រើសម្រាប់បញ្ចូលរូបភាព?", options: ["<img>", "<image>", "<pic>", "<src>"], correct: 0 },
+      { q: "តើ CSS Property មួយណាប្រើសម្រាប់ប្តូរពណ៌អក្សរ?", options: ["color", "font-color", "text-color", "background-color"], correct: 0 },
+      { q: "តើ Flexbox ប្រើសម្រាប់អ្វី?", options: ["រៀបចំ Layout", "ប្តូរពណ៌", "បង្កើត Animation", "បង្កើត Database"], correct: 0 },
+      { q: "តើ Bootstrap គឺជាអ្វី?", options: ["CSS Framework", "JavaScript Framework", "Database", "Server"], correct: 0 },
+      { q: "តើ Tag <a> ប្រើសម្រាប់អ្វី?", options: ["បង្កើត Link", "បង្ហាញរូបភាព", "បង្កើតតារាង", "សរសេរកូដ JS"], correct: 0 },
+      { q: "តើ 'id' និង 'class' ខុសគ្នាយ៉ាងណា?", options: ["id ប្រើបានតែម្តង class ប្រើបានច្រើនដង", "class ប្រើបានតែម្តង id ប្រើបានច្រើនដង", "ទាំងពីរដូចគ្នា", "មិនអាចប្រើជាមួយគ្នាបានទេ"], correct: 0 }
+    ],
+    "Backend": [
+      { q: "តើ Backend Development សំដៅលើអ្វី?", options: ["ការអភិវឌ្ឍន៍ផ្នែកខាងក្រោយ (Server/Database)", "ការអភិវឌ្ឍន៍ផ្នែកខាងមុខ (UI)", "ការរចនារូបរាង", "ការបង្កើត Animation"], correct: 0 },
+      { q: "តើភាសាមួយណាដែលគេពេញនិយមប្រើសម្រាប់ Backend?", options: ["Node.js", "HTML", "CSS", "Photoshop"], correct: 0 },
+      { q: "តើ Database មានប៉ុន្មានប្រភេទធំៗ?", options: ["SQL និង NoSQL", "HTML និង CSS", "Frontend និង Backend", "Client និង Server"], correct: 0 },
+      { q: "តើ API ប្រើសម្រាប់អ្វី?", options: ["ភ្ជាប់ទំនាក់ទំនងរវាង Frontend និង Backend", "រចនារូបរាងវិបសាយ", "បង្កើតមូលដ្ឋានទិន្នន័យ", "បង្កើត Animation"], correct: 0 },
+      { q: "តើ JSON គឺជាអ្វី?", options: ["ទម្រង់ទិន្នន័យ (Data Format)", "ភាសាសរសេរកូដ", "Database", "Framework"], correct: 0 },
+      { q: "តើ SQL ប្រើសម្រាប់ធ្វើអ្វី?", options: ["គ្រប់គ្រង Relational Database", "រចនាវិបសាយ", "បង្កើត Server", "សរសេរកូដ Frontend"], correct: 0 },
+      { q: "តើ Express.js គឺជាអ្វី?", options: ["Node.js Framework", "Database", "Frontend Framework", "CSS Framework"], correct: 0 },
+      { q: "តើ MongoDB ជា Database ប្រភេទអ្វី?", options: ["NoSQL", "SQL", "Relational", "XML"], correct: 0 },
+      { q: "តើ HTTP ប្រើសម្រាប់អ្វី?", options: ["បញ្ជូនទិន្នន័យលើអ៊ីនធឺណិត", "បង្កើត Database", "រចនាវិបសាយ", "សរសេរកូដ"], correct: 0 },
+      { q: "តើ Status Code 404 មានន័យដូចម្តេច?", options: ["Not Found", "OK", "Internal Server Error", "Unauthorized"], correct: 0 }
+    ],
+    "Cyber": [
+      { q: "តើ Cyber Security គឺជាអ្វី?", options: ["ការការពារប្រព័ន្ធកុំព្យូទ័រនិងទិន្នន័យ", "ការបង្កើតវិបសាយ", "ការសរសេរកូដ", "ការកាត់តវីដេអូ"], correct: 0 },
+      { q: "តើ Phishing គឺជាអ្វី?", options: ["ការបោកបញ្ឆោតយកព័ត៌មានសម្ងាត់", "ការវាយប្រហារ Server", "ការបង្កើតមេរោគ", "ការលួច Wifi"], correct: 0 },
+      { q: "តើពាក្យសម្ងាត់ (Password) ល្អគួរមានលក្ខណៈដូចម្តេច?", options: ["មានអក្សរធំ តូច លេខ និងសញ្ញា", "ឈ្មោះខ្លួនឯង", "123456", "លេខទូរស័ព្ទ"], correct: 0 },
+      { q: "តើ Firewall ប្រើសម្រាប់អ្វី?", options: ["ទប់ស្កាត់ការចូលប្រើប្រាស់ដោយគ្មានការអនុញ្ញាត", "បង្កើតវិបសាយ", "ផ្ទុកទិន្នន័យ", "បង្កើតមេរោគ"], correct: 0 },
+      { q: "តើ Malware គឺជាអ្វី?", options: ["កម្មវិធីដែលមានគ្រោះថ្នាក់ (មេរោគ)", "កម្មវិធីកម្ចាត់មេរោគ", "ប្រព័ន្ធប្រតិបត្តិការ", "កម្មវិធីរចនា"], correct: 0 }
+    ],
+    "Mobile": [
+      { q: "តើ Mobile Development គឺជាអ្វី?", options: ["ការបង្កើតកម្មវិធីទូរស័ព្ទ", "ការបង្កើតវិបសាយ", "ការរចនាក្រាហ្វិក", "ការគ្រប់គ្រងទិន្នន័យ"], correct: 0 },
+      { q: "តើ Android ប្រើភាសាអ្វីច្រើនជាងគេសម្រាប់ការអភិវឌ្ឍន៍?", options: ["Kotlin / Java", "Swift", "C#", "Python"], correct: 0 },
+      { q: "តើ iOS ប្រើភាសាអ្វី?", options: ["Swift / Objective-C", "Java", "Kotlin", "PHP"], correct: 0 },
+      { q: "តើ Flutter គឺជាអ្វី?", options: ["UI Toolkit សម្រាប់ Cross-platform", "Database", "ប្រព័ន្ធប្រតិបត្តិការ", "ភាសាសរសេរកូដ"], correct: 0 },
+      { q: "តើ React Native បង្កើតដោយក្រុមហ៊ុនណា?", options: ["Facebook (Meta)", "Google", "Apple", "Microsoft"], correct: 0 }
+    ]
+  };
 
   // Helper: pick `count` questions from a pool; try to keep uniqueness, refill if pool smaller than count
   function pickQuestions(pool, count) {
@@ -954,30 +996,32 @@ function initializeSearch() {
   let examTimeLeft = 600; // 10 minutes
 
   function startExam(courseTitle) {
-    // ✅ Determine which question set to use based on course category and language
+    // Determine which question set to use based on course category and language
     const course = defaultCourses.find(c => c.title === courseTitle);
     let questions = defaultVideoQuestions; // Default for video courses (Khmer)
 
-    // If it's a BookPDF course, use book-specific questions
-    if (course && course.category === "BookPDF") {
-      questions = bookPDFQuestions;
-      console.log('📚 Using Book PDF questions for:', courseTitle);
-    } else {
-      // Detect language: if course.title or course.desc contains 'English' or 'EN', use English questions
-      const isEnglish = /english|en\b/i.test(course.title) || /english|en\b/i.test(course.desc || "");
-      if (isEnglish && typeof defaultVideoQuestionsEN !== 'undefined') {
-        questions = defaultVideoQuestionsEN;
-        console.log('🎥 Using English video questions for:', courseTitle);
+    if (course) {
+      if (course.category === "BookPDF" || course.category === "Book") {
+        questions = bookPDFQuestions;
+        console.log('📚 Using Book PDF questions for:', courseTitle);
+      } else if (examQuestions[courseTitle]) {
+        // Highest priority: specific course questions
+        questions = examQuestions[courseTitle];
+        console.log('🎯 Using specific custom questions for:', courseTitle);
+      } else if (examQuestionsByCategory[course.category]) {
+        // Second priority: category-specific questions
+        questions = examQuestionsByCategory[course.category];
+        console.log('📂 Using category questions for:', course.category);
       } else {
-        questions = defaultVideoQuestions;
-        console.log('🎥 Using Khmer video questions for:', courseTitle);
+        // Fallback: Default language-based questions
+        const isEnglish = /english|en\b/i.test(course.title) || /english|en\b/i.test(course.desc || "");
+        if (isEnglish && typeof defaultVideoQuestionsEN !== 'undefined') {
+          questions = defaultVideoQuestionsEN;
+          console.log('🎥 Using English video questions for:', courseTitle);
+        } else {
+          console.log('🎥 Using default Khmer video questions for:', courseTitle);
+        }
       }
-    }
-
-    // Allow custom questions if defined for specific course
-    if (examQuestions[courseTitle]) {
-      questions = examQuestions[courseTitle];
-      console.log('🎯 Using custom questions for:', courseTitle);
     }
 
     // Ensure each final exam contains exactly 15 questions tailored to the course
@@ -2683,7 +2727,7 @@ function initializeSearch() {
 
     // Hide/Show chat box based on filter
     if (chatBoxSection) {
-      if (filter === "favorites" || filter === "certificates") {
+      if (filter === "favorites" || filter === "certificates" || filter === "quiz") {
         chatBoxSection.style.display = "none";
       } else {
         chatBoxSection.style.display = "block";
@@ -2872,6 +2916,74 @@ function initializeSearch() {
         });
       });
 
+      return;
+    }
+
+    // 📝 Quiz View
+    if (filter === "quiz") {
+      container.innerHTML = `
+        <div class="favorites-header">
+          <h2>📝 មណ្ឌលប្រឡង (Quiz Center)</h2>
+          <p>ជ្រើសរើសមុខវិជ្ជាដើម្បីប្រឡង និងទទួលបានវិញ្ញាបនបត្រ</p>
+        </div>
+        <div class="favorites-stats">
+          <div class="stat-card">
+            <div class="stat-number">${defaultCourses.length}</div>
+            <div class="stat-label">វិញ្ញាសាសរុប</div>
+          </div>
+        </div>
+      `;
+
+      let quizHTML = '';
+      defaultCourses.forEach(course => {
+        // Skip books for quiz section
+        if (course.category === 'Book' || course.category === 'BookPDF') return;
+        
+        const isCompleted = isCourseCompleted(course.title);
+        const isFullyWatched = isCourseFullyWatched(course);
+        const examResults = JSON.parse(localStorage.getItem('examResults') || '[]');
+        const bestResult = examResults.find(r => r.courseTitle === course.title);
+        const passed = bestResult && bestResult.score >= 70;
+        
+        let statusBadge = '';
+        let btnText = '';
+        let btnClass = '';
+        
+        if (passed) {
+          statusBadge = '<span style="color:#10b981;font-weight:bold;">✅ បានជាប់ (' + bestResult.score + '%)</span>';
+          btnText = 'ប្រឡងឡើងវិញ';
+          btnClass = 'btn-complete-course';
+        } else if (isFullyWatched) {
+          statusBadge = '<span style="color:#f59e0b;font-weight:bold;">⚠️ ត្រៀមប្រឡង</span>';
+          btnText = 'ចាប់ផ្ដើមប្រឡង';
+          btnClass = 'btn-complete-course';
+        } else {
+          statusBadge = '<span style="color:#ef4444;font-weight:bold;">🔒 មិនទាន់គ្រប់លក្ខខណ្ឌ</span>';
+          btnText = 'ត្រូវរៀនឲ្យចប់សិន';
+          btnClass = 'btn-complete-course locked';
+        }
+        
+        quizHTML += `
+          <div class="favorite-lesson-card" style="border-left: 5px solid #3b82f6;">
+            <div class="favorite-lesson-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; font-size: 24px;">
+              ❓
+            </div>
+            <div class="favorite-lesson-content">
+              <div class="favorite-lesson-title" style="color: #2563eb; font-weight: bold;">${course.title}</div>
+              <div class="favorite-lesson-meta">
+                <span>ផ្នែក: ${course.category}</span>
+                ${statusBadge}
+              </div>
+            </div>
+            <div class="favorite-lesson-actions">
+              <button class="${btnClass}" ${!isFullyWatched ? 'disabled' : ''} onclick="${isFullyWatched ? 'startExam(\\'' + course.title.replace(/'/g, "\\'") + '\\')' : 'alert(\\'សូមមើលមេរៀនទាំងអស់សិន!\\')'}">
+                ${btnText}
+              </button>
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML += quizHTML;
       return;
     }
 

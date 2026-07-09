@@ -4576,6 +4576,7 @@ if (window.firebase && firebase.auth) {
         <li data-category="chat" class="pinned"><i class="fa fa-thumbtack"></i> <i class="fa fa-comments"></i> ផុសសំណួរ និង ឆាត</li>
         <li data-category="certificates" class="pinned"><i class="fa fa-thumbtack"></i> <i class="fa fa-certificate"></i> វិញ្ញាបនបត្ររបស់ខ្ញុំ</li>
         <li data-category="favorites" class="pinned"><i class="fa fa-thumbtack"></i> <i class="fa fa-star"></i> មេរៀនរក្សាទុក</li>
+        <li data-category="quiz" class="pinned"><i class="fa fa-thumbtack"></i> <i class="fa fa-question-circle"></i> ប្រឡង Quiz</li>
         <li data-category="all" class="active"><i class="fa fa-home"></i> <span>ទាំងអស់</span></li>
         <li data-category="frontend"><i class="fa fa-code"></i> <span>Web frontend</span></li>
         <li data-category="Backend"><i class="fa fa-server"></i> <span>Web backend</span></li>
@@ -5072,7 +5073,31 @@ if (window.firebase && firebase.auth) {
   <div class="muted-note">ណែនាំ : សម្រាប់បន្ថែមជួរថ្មី Shift+Enter (Laptop) , Return (សម្រាប់Phone)</div>
 
   <!-- Scrollable wrapper -->
-  <div class="ch.historyat-wrapper">
+  <style>
+    .chat-scroll-wrapper {
+      max-height: 65vh; /* adjust as needed */
+      overflow-y: auto;
+      padding-right: 10px;
+      margin-bottom: 15px;
+      /* Smooth scrolling */
+      scroll-behavior: smooth;
+    }
+    /* Custom Scrollbar for Chat */
+    .chat-scroll-wrapper::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chat-scroll-wrapper::-webkit-scrollbar-track {
+      background: transparent; 
+    }
+    .chat-scroll-wrapper::-webkit-scrollbar-thumb {
+      background: #c1c1c1; 
+      border-radius: 10px;
+    }
+    .chat-scroll-wrapper::-webkit-scrollbar-thumb:hover {
+      background: #a8a8a8; 
+    }
+  </style>
+  <div class="chat-scroll-wrapper">
     <div id="chatMessages" class="chat-messages" role="list"></div>
   </div>
   <h3>អាចបង្វល់ចុះក្រោមក្នុងប្រអប់ខាងលើនេះបានដើម្បីមើលផុសចាស់ៗក្នុងប្រអប់☝️</h3>
